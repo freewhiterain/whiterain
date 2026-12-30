@@ -186,6 +186,8 @@
     const sin = Math.sin(lat), cos = Math.cos(lat), center = .5 + lon/tau;
     const pixels = texture, w = mapWidth, h = mapHeight;
     const daylight = !night();
+    // Screen coordinates have +Y up. Keep the light fixed as the globe turns.
+    const lightX = daylight ? .7071 : -.7071;
     const tilt = daylight ? .6 : -.46;
     for (let row = 0; row < size; row++) {
       const y = (half - row - .5)*inv, yy = 1-y*y;
@@ -208,7 +210,7 @@
         const city = pixels[a+3]*ka+pixels[b+3]*kb+pixels[c+3]*kc+pixels[d+3]*kd;
 
         // Soft twilight, amber city emission and forward scattering at the sunlit rim.
-        const facing = .7071*(y-x);
+        const facing = .7071*y + lightX*x;
         const sun = facing*(daylight ? .78 : .89) + tilt*z;
         const day = smooth(clamp((sun+.21)*2.35));
         const exposure = day*(.32 + .74*Math.sqrt(Math.max(0,sun)));

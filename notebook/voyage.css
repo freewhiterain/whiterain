@@ -20,7 +20,12 @@ body:not(.flight) #waypoint-view::before {
   background:var(--cape) 9% bottom / max(100%,142svh) 100% no-repeat;
 }
 :root:not(.night) body:not(.flight) #waypoint-view::after {
-  background:radial-gradient(ellipse 54% 56% at 25% 40%,#effaffab,transparent 76%);
+  --copy-light:radial-gradient(ellipse 54% 56% at 25% 40%,#effaffab,transparent 76%);
+  background:radial-gradient(ellipse 33% 56% at 100% 0%,#fff3cf80,transparent 90%),
+    conic-gradient(from 180deg at 102% -8%,transparent 30deg,#fffbd318 34deg,
+      transparent 36deg,#fffbd329 43deg,transparent 47deg,#fffde91c 51deg,
+      transparent 54deg,#fffae310 59deg,transparent 63deg),var(--copy-light);
+  mask-image:linear-gradient(#000 28%,transparent 92%);
 }
 body[data-page=waypoint]:not(.inside) .topline.over {
   background:var(--wp-nav,#f8fcffbf); border-color:var(--wp-rim,#ffffff9c);
@@ -233,7 +238,7 @@ body:not(.flight) #waypoint-view .globe {
     background-position:10.6% bottom; background-size:auto var(--scene-height);
     mask:linear-gradient(transparent,#000 37%) bottom / 100% var(--scene-height) no-repeat;
   }
-  :root:not(.night) body:not(.flight) #waypoint-view::after { background:linear-gradient(165deg,#d5f2ffad,#e4f6ff73 38%,transparent 68%) }
+  :root:not(.night) body:not(.flight) #waypoint-view::after { --copy-light:linear-gradient(165deg,#d5f2ffad,#e4f6ff73 38%,transparent 68%) }
   #waypoint-view .story { padding:0; text-align:center }
   #waypoint-view .eyebrow { justify-content:center }
   #waypoint-view .eyebrow::after { display:none }
