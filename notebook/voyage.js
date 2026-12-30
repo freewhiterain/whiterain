@@ -186,6 +186,7 @@
     const sin = Math.sin(lat), cos = Math.cos(lat), center = .5 + lon/tau;
     const pixels = texture, w = mapWidth, h = mapHeight;
     const daylight = !night();
+    const tilt = daylight ? .6 : -.46;
     for (let row = 0; row < size; row++) {
       const y = (half - row - .5)*inv, yy = 1-y*y;
       const offset = Math.max(0, Math.floor(half - half*Math.sqrt(yy)));
@@ -206,22 +207,9 @@
         const bl = pixels[a+2]*ka+pixels[b+2]*kb+pixels[c+2]*kc+pixels[d+2]*kd;
         const city = pixels[a+3]*ka+pixels[b+3]*kb+pixels[c+3]*kc+pixels[d+3]*kd;
 
-        const j = (row*size+col)*4;
-        out[j+3] = 255*clamp(zz*size*.36);
-        const facing = .7071*(y-x);
-        if (daylight) {
-          // A broad sky source keeps both the ice and the cloud texture visible.
-          const light = smooth(clamp(.41 + .59*(facing*.76 + .65*z)));
-          const diffuse = .18 + .73*light;
-          const air = (1-z)*(1-z)*(.15 + .85*light);
-          out[j]   = 8 + r*diffuse + air*33;
-          out[j+1] = 22 + 14*light + g*(diffuse-.045) + air*48;
-          out[j+2] = 48 + 19*light + bl*(diffuse-.115) + air*65;
-          continue;
-        }
-
         // Soft twilight, amber city emission and forward scattering at the sunlit rim.
-        const sun = facing*.89 - .46*z;
+        const facing = .7071*(y-x);
+        const sun = facing*(daylight ? .78 : .89) + tilt*z;
         const day = smooth(clamp((sun+.21)*2.35));
         const exposure = day*(.32 + .74*Math.sqrt(Math.max(0,sun)));
         const twilight = day*(1-day)*4;
@@ -229,14 +217,23 @@
         // Lift faint lights more than the bright city centers to preserve their amber tones.
         const lit = city*(1-day)*(2.55-.002*city)*(.5+.5*z);
         const edge = 1-z, air = edge*edge*edge;
-        const haze = air*clamp(.32+facing*.9,.055);
-        const rim = air*air*clamp(.47+facing*1.4);
+        const haze = (daylight ? .55 : 1)*air*clamp(.32+facing*.9,.055);
+        const rim = (daylight ? .32 : 1)*air*air*clamp(.47+facing*1.4);
         const facing4 = facing > 0 ? facing*facing*facing*facing : 0;
-        const warm = facing4*facing4 * air;
+        const warm = daylight ? 0 : facing4*facing4 * air;
+        const j = (row*size+col)*4;
         const moonlight = .073*r*(1-day)*z;
         out[j] = 2 + r*(.034+.061*shadow + exposure) + twilight*11 + moonlight*.86 + lit*1.22 + haze*29 + rim*156 + warm*112;
         out[j+1] = 5 + g*(.058+.083*shadow + exposure) + twilight*13 + moonlight + lit*.77 + haze*92 + rim*145 + warm*35;
         out[j+2] = 12 + bl*(.109+.115*shadow + exposure) + twilight*24 + moonlight*1.4 + lit*.35 + haze*170 + rim*105;
+        if (daylight) {
+          // Blue skylight softens the shadow over the Pacific.
+          const sky = .26 + .74*(1-day);
+          out[j] += sky*13;
+          out[j+1] += sky*34 + day*13;
+          out[j+2] += sky*56 + day*15;
+        }
+        out[j+3] = 255*clamp(zz*size*.36);
       }
       // A gesture can interrupt the high-resolution pass without waiting for all the rows.
       if (refine && row%48===0) {

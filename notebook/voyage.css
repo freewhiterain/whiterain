@@ -19,12 +19,8 @@ body:not(.flight) #waypoint-view::after {
 body:not(.flight) #waypoint-view::before {
   background:var(--cape) 9% bottom / max(100%,142svh) 100% no-repeat;
 }
-:root:not(.night) body:not(.flight) #waypoint-view::before {
-  filter:saturate(.84);
-}
 :root:not(.night) body:not(.flight) #waypoint-view::after {
-  background:linear-gradient(125deg,#e5f4ff96 0%,#e5f4ff57 32%,#e5f4ff0d 68%),
-             linear-gradient(0deg,#123f681f,transparent 30%);
+  background:radial-gradient(ellipse 54% 56% at 25% 40%,#effaffab,transparent 76%);
 }
 body[data-page=waypoint]:not(.inside) .topline.over {
   background:var(--wp-nav,#f8fcffbf); border-color:var(--wp-rim,#ffffff9c);
