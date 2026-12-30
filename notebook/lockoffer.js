@@ -2,8 +2,7 @@
 (() => {
   const openApp = document.getElementById('open-lockoffer');
   if (openApp && (location.protocol === 'file:' || ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname))) {
-    openApp.href = 'http://localhost:18100/';
-    openApp.hidden = false;
+    openApp.href = 'http://localhost:18100/interviews';
   }
 
   const questions = [

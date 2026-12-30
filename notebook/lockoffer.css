@@ -58,7 +58,6 @@ body[data-page=lockoffer] footer.wrap { background:var(--desk); border-color:var
 }
 .studio-label { font-weight:600; font-size:clamp(15px,1.14vw,19px); color:var(--studio-accent); letter-spacing:.12em }
 .studio-label svg { width:2.45em; height:1.5em; stroke-width:2.6 }
-#open-lockoffer { color:inherit; font-size:.9em; letter-spacing:.04em; text-decoration:underline; text-underline-offset:.28em; white-space:nowrap }
 #offer-name {
   font:400 clamp(62px,7.95vw,143px)/1.28 Kaushan,"Segoe Print",cursive;
   letter-spacing:-.042em; margin:.035em 0 .31em -.035em; width:max-content;
@@ -80,10 +79,10 @@ body[data-page=lockoffer] footer.wrap { background:var(--desk); border-color:var
   transition:transform .22s ease,box-shadow .22s ease
 }
 .studio-actions svg { width:1.22em; height:1.22em; stroke-width:2 }
-.studio-actions .try { color:var(--action-fg); background:var(--action-bg); box-shadow:0 6px 20px #111d3d24 }
-.night .studio-actions .try { background:linear-gradient(125deg,#fff2c7,#ffce83); box-shadow:0 5px 33px #ffbc6638,inset 0 1px 1px white }
-.studio-actions .more { color:inherit; background:#f4fbff75; border:1px solid #16396355; backdrop-filter:blur(12px) }
-.night .studio-actions .more { background:#10224b59; border-color:#f8fbffa6 }
+.studio-actions .start { color:var(--action-fg); background:var(--action-bg); box-shadow:0 6px 20px #111d3d24 }
+.night .studio-actions .start { background:linear-gradient(125deg,#fff2c7,#ffce83); box-shadow:0 5px 33px #ffbc6638,inset 0 1px 1px white }
+.studio-actions .try { color:inherit; background:#f4fbff75; border:1px solid #16396355; backdrop-filter:blur(12px) }
+.night .studio-actions .try { background:#10224b59; border-color:#f8fbffa6 }
 .studio-actions a:hover { transform:translateY(-3px); box-shadow:0 9px 24px #071b4144 }
 #studio :focus-visible { outline:3px solid var(--studio-accent); outline-offset:4px }
 #studio .interview:focus { outline:none }
