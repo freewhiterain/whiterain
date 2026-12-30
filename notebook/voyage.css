@@ -93,12 +93,6 @@ body:not(.flight) #waypoint-view .spread {
 }
 #waypoint-view .watch-demo:hover { background:var(--hover); transform:translateY(-2px) }
 #waypoint-view .watch-demo svg { width:1.06em; height:1.06em }
-#waypoint-view .story-links .explore-code {
-  padding-inline:.35em; gap:.26em; font-size:clamp(14px,1vw,17px); font-weight:500;
-}
-#waypoint-view .explore-code svg { stroke-width:1.8; transition:translate .2s }
-#waypoint-view .explore-code:hover { text-decoration:underline; text-underline-offset:.27em }
-#waypoint-view .explore-code:hover svg { translate:3px }
 .globe { width:100%; min-width:0; display:grid; justify-items:center; gap:clamp(2px,1svh,12px) }
 .planet { width:min(100%,max(320px,66svh),700px); aspect-ratio:1; position:relative; isolation:isolate }
 #voyage { position:absolute; inset:0 }
@@ -192,7 +186,6 @@ body:not(.flight) #waypoint-view .spread {
   #waypoint-view .story p { font-size:14px; letter-spacing:0 }
   #waypoint-view .story-links { gap:8px }
   #waypoint-view .story-links a { padding-inline:14px; height:44px }
-  #waypoint-view .story-links .explore-code { padding-inline:0; font-size:13px }
 }
 @media(max-height:610px) and (min-width:721px) {
   #waypoint-view { padding-block:calc(var(--header) + var(--nav-y) + 4px) 55px }
@@ -239,7 +232,6 @@ body:not(.flight) #waypoint-view .spread {
 @media(max-width:390px),(max-width:800px) and (orientation:landscape) {
   #waypoint-view .story-links { gap:7px }
   #waypoint-view .story-links a { font-size:13px; padding-inline:12px }
-  #waypoint-view .story-links .explore-code { font-size:13px; padding-inline:0 }
 }
 @media(max-width:720px) and (max-height:780px) {
   #waypoint-view { padding-top:85px }
