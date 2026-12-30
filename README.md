@@ -31,7 +31,7 @@
 
 ## WayPoint 地球
 
-首屏的[晨光海岸](notebook/cape-day.webp)和[星夜灯塔](notebook/cape-night.webp)由内置 imagegen 生成，导出为 1774 × 887 的 WebP 文件。夜景沿用日景的构图。项目介绍使用 WayPoint 应用的[日间列车](notebook/express-day.webp)和[夜间列车](notebook/express-night.webp)，字标和山形图标也来自同一项目。
+首屏的[晨光海岸](notebook/cape-day.webp)和[星夜灯塔](notebook/cape-night.webp)由内置 imagegen 生成，导出为 1774 × 887 的 WebP 文件。夜景沿用日景的构图。项目介绍使用 WayPoint 应用的[日间列车](notebook/express-day.webp)和[夜间列车](notebook/express-night.webp)，山形图标也来自同一项目。首屏手写字标使用本地 [Kaushan Script](notebook/kaushan-OFL.txt)。蓝蝶绕一圈后落在末尾的 t 上，移入指针或轻点字标可重播。
 
 <details>
 <summary>海岸插画的生成提示词</summary>

@@ -15,6 +15,20 @@
   const page = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const still = () => reduced.matches || page.classList.contains('still');
+
+  const mark = document.querySelector('#waypoint-heading .wp-wordmark');
+  function flyButterfly() {
+    if (!still() && !expanded()) mark.classList.add('flying');
+  }
+  function finishFlight(event) {
+    if (event.animationName === 'butterfly-loop') mark.classList.remove('flying');
+  }
+  mark.addEventListener('animationend', finishFlight);
+  mark.addEventListener('animationcancel', finishFlight);
+  mark.addEventListener('pointerenter', flyButterfly);
+  mark.addEventListener('click', flyButterfly);
+  flyButterfly();
+
   const night = () => page.classList.contains('night');
   const pi = Math.PI, rad = pi / 180, tau = 2 * pi;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -548,12 +562,14 @@
   new MutationObserver(() => {
     if (motionWasOff!==still()) playback = null;
     motionWasOff = still();
+    if (motionWasOff) mark.classList.remove('flying');
     syncPlayback();
     invalidate();
   }).observe(page,{attributes:true,attributeFilter:['class']});
   new MutationObserver(requestDraw).observe(search,{attributes:true,attributeFilter:['open']});
   document.addEventListener('visibilitychange',syncMode);
   reduced.addEventListener('change',() => {
+    if (still()) mark.classList.remove('flying');
     playback = null;
     syncPlayback();
   });
