@@ -147,6 +147,8 @@ Consistent whimsical lively watercolor/gouache travel journal illustrative style
 
 ## 素材来源
 
+首页标题使用 [Noto Serif Display](https://fonts.google.com/specimen/Noto+Serif+Display) 的 250 字重。[本地字体](notebook/dive/whiterain.woff2) 仅包含 WhiteRain 所需字符，修改标题时可通过 Google Fonts 的 `text` 参数重新获取对应字形。[字体许可](notebook/dive/notoserifdisplay-OFL.txt)
+
 插画及摄影风格图片由内置 imagegen 生成，经过本地格式转换。摄影图片是模拟场景。像素插画由 [desk.js](pixel/desk.js) 和 [blog.js](pixel/blog.js) 绘制。插画版的手写字标题使用 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 的 [本地字形子集](breeze/letters.woff)，遵循 [SIL Open Font License](breeze/OFL.txt)。
 
 ## 图片文件与生成提示词
