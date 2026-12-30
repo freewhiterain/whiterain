@@ -6,7 +6,7 @@
 - 首页从落日海湾出发，依次穿过[海面](index.html#surface)、[水母](index.html#jellyfish)、[项目明信片](index.html#works)，抵达[深海星河](index.html#galaxy)。右侧五个刻度和底部箭头可以切换场景。深度为视觉设定。两张明信片分别打开 WayPoint 的地球和 LockOffer 的海湾书桌。星球和对应标题可进入项目介绍或面试试答。
 - [LockOffer 求职助手](lockoffer.html)沿用原项目的纸飞机图标。首屏与明信片使用同一组由 imagegen 生成的[晨光](notebook/studio-day.webp)和[夜景](notebook/studio-night.webp)插画。手写标题使用本地的 Kaushan Script，随附[字体授权](notebook/kaushan-OFL.txt)。
   - 点击“探索书桌”显示提示。台灯切换昼夜，耳机打开电台，麦克风开始[试答](lockoffer.html#practice)，笔记本打开[项目手记](lockoffer.html#tour)。[场景动画](notebook/recording-room.js)可暂停，遵循系统的减少动态效果偏好。声波仅作装饰，不会请求麦克风权限。
-  - “开始面试”在新标签页打开 LockOffer 的模拟面试设置。本机预览使用[本机应用](http://localhost:18100/interviews)，线上使用[公开入口](https://lockoffer.whiterain5.cn/interviews)。“试答一题”直接在本页打开示例练习，无需登录。
+  - “开始面试”在新标签页打开 LockOffer 首页。本机预览使用[本机应用](http://localhost:18100/)，线上使用[公开入口](https://lockoffer.whiterain5.cn/)。“试答一题”直接在本页打开示例练习，无需登录。
   - 三道示例题和分支追问在 [lockoffer.js](notebook/lockoffer.js) 中配置。选择回答可查看追问和回答思路，按 Esc 返回。示例不上传信息或调用模型。
   - 手记用同一段经历演示简历、投递、面试和复盘。可用目录或箭头翻页，手记获得焦点后也可用左右方向键。在触屏上可以横滑示例正文。
   - 第三屏的[一分钟自我介绍](lockoffer.html#minute)延续手记里的灯塔海景。点击“开始计时”，依次用 10 秒开场、35 秒讲项目、15 秒收尾。可暂停、继续、重置或再练一次。查看示范、滚出练习区或切换到其他标签页时自动暂停。倒计时在本地运行，不录音、不上传。
