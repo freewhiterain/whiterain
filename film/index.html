@@ -1,0 +1,63 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151615">
+  <title>迟光 Afterlight · 林屿的影像手记</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffb865' d='M2 12A10 10 0 0 1 22 12ZM1 14H23V16H1ZM5 18H19V20H5ZM9 22H15V24H9Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="journal.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="horizon" viewBox="0 0 38 38">
+      <path d="M4 18a15 15 0 0 1 30 0Z" fill="currentColor" stroke="none"/>
+      <path d="M2 22h34M6 26h26M12 30h14M17 34h4" fill="none" stroke-width="2.25" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="read" viewBox="0 0 36 24"><path d="M1 12h33m-7-7 7 7-7 7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 4.9-7.5 12-7.5 12s-7.5-7.1-7.5-12a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.65"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+
+  <header class="topbar wrap">
+    <a class="logo" href="#top" aria-label="迟光首页"><svg><use href="#horizon"/></svg>迟光<i lang="en">Afterlight</i></a>
+    <nav aria-label="主菜单">
+      <a class="current" href="#top" aria-current="page">首页</a>
+      <a href="#journal">手记</a>
+      <button data-view="album">影集</button>
+      <button data-view="about">关于</button>
+      <button class="search" data-view="search" aria-label="搜索手记"><svg><use href="#search"/></svg></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="feature" aria-label="精选手记" aria-roledescription="轮播">
+      <div id="stills" aria-hidden="true"></div>
+      <div class="wrap inner">
+        <div id="caption" aria-live="polite" aria-atomic="true"></div>
+        <div class="controls">
+          <div class="counter"><span id="frame"></span><span class="track"></span><span id="total"></span></div>
+          <button data-step="-1" aria-label="上一张" class="ring back"><svg><use href="#arrow"/></svg></button>
+          <button data-step="1" aria-label="下一张" class="ring"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="journal" class="wrap">
+      <div class="section-heading">
+        <h2>影像手记</h2>
+        <button data-view="archive">全部归档 <svg><use href="#arrow"/></svg></button>
+      </div>
+      <div class="stories" id="stories"></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 林屿</span><a href="#top">回到顶部 <svg><use href="#arrow"/></svg></a></footer>
+
+  <dialog aria-labelledby="modal-title">
+    <button id="dismiss" class="ring" aria-label="关闭窗口"><svg><use href="#close"/></svg></button>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>

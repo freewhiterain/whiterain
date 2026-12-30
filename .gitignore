@@ -1,0 +1,19 @@
+# Local settings and credentials
+.codex/
+.vscode/
+.idea/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local tools and generated files
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,368 @@
+/* Keep the lighthouse in the margin and the horizon below the copy. */
+#waypoint-view {
+  --cape:url(cape-day.webp); --high-sky:#5caff4;
+  --type:#0a3059; --prose:#173f64; --detail:#214d74;
+  --glass:#f6fcffce; --edge:#ffffffba; --hover:#fff; --flight-blue:#145bc9;
+  padding-block:calc(var(--header) + var(--nav-y) + 10px) max(9svh,58px);
+  background:var(--high-sky); color:var(--type);
+}
+.night #waypoint-view {
+  --cape:url(cape-night.webp); --high-sky:#011538;
+  --type:#f6faff; --prose:#e1edff; --detail:#c3dafa;
+  --glass:#09244bbd; --edge:#badeff57; --hover:#163a64; --flight-blue:#ffdb9b;
+}
+#waypoint-view [hidden] { display:none !important }
+body:not(.flight) #waypoint-view::before,
+body:not(.flight) #waypoint-view::after {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+}
+body:not(.flight) #waypoint-view::before {
+  background:var(--cape) 9% bottom / max(100%,142svh) 100% no-repeat;
+}
+:root:not(.night) body:not(.flight) #waypoint-view::after {
+  background:radial-gradient(ellipse 54% 56% at 25% 40%,#effaffab,transparent 76%);
+}
+body[data-page=waypoint]:not(.inside) .topline.over {
+  background:var(--wp-nav,#f8fcffbf); border-color:var(--wp-rim,#ffffff9c);
+  box-shadow:0 5px 26px #05274c12;
+}
+.night body[data-page=waypoint] { --wp-nav:#091e42b8; --wp-rim:#b1d7ff42 }
+body:not(.flight) #waypoint-view .spread {
+  width:min(79%,1360px); grid-template-columns:47fr 53fr; gap:2.6vw;
+}
+#waypoint-view .story { position:relative; z-index:1; padding-left:5%; padding-bottom:min(9svh,85px) }
+#waypoint-view .eyebrow {
+  font-size:clamp(15px,1.08vw,19px); font-weight:600; letter-spacing:.12em;
+  color:var(--type); gap:.64em;
+}
+#waypoint-view .eyebrow img { width:2em; height:auto; filter:drop-shadow(0 2px 5px #28456816) }
+#waypoint-heading { position:relative; width:min(86%,26vw,464px); margin:clamp(10px,1.6svh,24px) 0 clamp(14px,2.8svh,34px) -.016em }
+#waypoint-heading span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+.wp-wordmark { display:block; width:100%; height:auto; fill:currentColor; stroke:none }
+#waypoint-view .story p {
+  font-size:clamp(16px,1.22vw,21px); font-weight:500; line-height:1.97;
+  letter-spacing:.026em; text-wrap:pretty; color:var(--prose); max-width:none;
+}
+#waypoint-view .story-links {
+  gap:clamp(12px,1.15vw,24px); margin-top:clamp(22px,4svh,42px);
+}
+#waypoint-view .story-links a {
+  gap:.54em; padding-inline:clamp(20px,1.6vw,32px); border-radius:38px;
+  height:clamp(48px,3.6vw,60px); font-size:clamp(15px,1.07vw,18px); font-weight:600;
+  color:var(--type); transition:background-color .22s,box-shadow .22s,transform .22s;
+}
+#waypoint-view #start-trip,#waypoint-view #start-trip[hidden] + .watch-demo {
+  color:white; background:linear-gradient(122deg,#1976ee,#134ed2);
+  border:1px solid #0a56c34a; box-shadow:0 6px 20px #1455c62b,inset 0 1px 0 #fff4;
+}
+.night #waypoint-view #start-trip,.night #waypoint-view #start-trip[hidden] + .watch-demo {
+  color:#0a2241; background:linear-gradient(115deg,#e2f1ff,#fff6de 85%);
+  border-color:#fff8; box-shadow:0 5px 23px #8acaef2b;
+}
+#waypoint-view #start-trip:hover { box-shadow:0 6px 26px #1368dd55; transform:translateY(-2px) }
+#waypoint-view .watch-demo,.globe-tools,body:not(.flight) .itinerary {
+  backdrop-filter:blur(19px) saturate(1.3); -webkit-backdrop-filter:blur(19px) saturate(1.3);
+  background:var(--glass); border:1px solid var(--edge); box-shadow:0 6px 26px #0529561a;
+}
+#waypoint-view .watch-demo:hover { background:var(--hover); transform:translateY(-2px) }
+#waypoint-view .watch-demo svg { width:1.06em; height:1.06em }
+#waypoint-view .story-links .explore-code {
+  padding-inline:.35em; gap:.26em; font-size:clamp(14px,1vw,17px); font-weight:500;
+}
+#waypoint-view .explore-code svg { stroke-width:1.8; transition:translate .2s }
+#waypoint-view .explore-code:hover { text-decoration:underline; text-underline-offset:.27em }
+#waypoint-view .explore-code:hover svg { translate:3px }
+.globe { width:100%; min-width:0; display:grid; justify-items:center; gap:clamp(2px,1svh,12px) }
+.planet { width:min(100%,max(320px,66svh),700px); aspect-ratio:1; position:relative; isolation:isolate }
+#voyage { position:absolute; inset:0 }
+#airway { position:absolute; width:132%; height:132%; left:-16%; top:-16%; pointer-events:none }
+.globe-tools {
+  position:absolute; right:var(--radio-left);
+  bottom:calc(var(--radio-bottom) + (var(--radio-height) - 46px)/2);
+  display:flex; align-items:center; border-radius:30px; padding-inline:2px;
+}
+.globe-tools :is(button,a) {
+  width:44px; height:44px; display:grid; place-items:center; border-radius:50%;
+}
+.globe-tools :is(button,a):hover { background:var(--hover); color:var(--flight-blue) }
+.globe-tools svg { width:17px; height:17px }
+#route-toggle svg { width:15px; height:15px }
+.orbit-keys {
+  visibility:hidden; position:absolute; pointer-events:none; white-space:nowrap;
+  font-size:12px; color:var(--type); bottom:6%; left:50%; transform:translateX(-50%);
+  background:var(--glass); padding:6px 12px; border-radius:16px; backdrop-filter:blur(12px);
+}
+#voyage:has(:focus-visible) ~ .orbit-keys { visibility:visible }
+.flight-tools,.city-time,.timeline { display:none }
+#voyage canvas {
+  display:block; width:90%; height:90%;
+  position:absolute; inset:5%; cursor:grab; border-radius:50%;
+  touch-action:pan-y pinch-zoom;
+  user-select:none; -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#voyage canvas:active { cursor:grabbing }
+#voyage canvas:focus-visible { outline:2px solid #5da7e6; outline-offset:6px; border-radius:50% }
+#voyage::before,#voyage::after {
+  content:""; pointer-events:none; position:absolute;
+  opacity:0; transition:opacity .55s ease;
+}
+#voyage.ready::before,#voyage.ready::after { opacity:1 }
+#voyage::before {
+  inset:-33%; z-index:-1;
+  background:
+    radial-gradient(ellipse 30% 30% at 30.84% 30.84%,#ffeaca80 0%,#ffcca031 30%,#6f92d010 64%,transparent),
+    radial-gradient(circle,#679fea66 31%,#87bdf577 36%,#5488c842 41%,transparent 61%);
+}
+.night #voyage::before {
+  background:
+    radial-gradient(ellipse 30% 30% at 30.84% 30.84%,#ffe5c5a1 0%,#ffb27f32 30%,#8194e118 63%,transparent),
+    radial-gradient(circle,#559dffcc 32%,#438ceb85 37%,#285da926 43%,transparent 62%);
+  mask-image:linear-gradient(135deg,#000 28%,#000b 44%,#0003 67%,transparent 79%);
+}
+#voyage::after {
+  width:112%; height:84%; left:18.18%; top:18.18%; transform:translate(-50%,-50%);
+  background:
+    radial-gradient(ellipse 2.7% 3.3%,#fff 0%,#fffce3 18%,#fff1ccbb 45%,transparent),
+    radial-gradient(ellipse 40% .27%,#fffbeded,#ffd2a04d 28%,#ffdc9d16 66%,transparent),
+    radial-gradient(ellipse 12% 15%,#fffbd7ed 1%,#ffbf764d 28%,#f98e430a 72%,transparent),
+    radial-gradient(ellipse 29% 38%,#ffba6f40 2%,#ffba6f0c 52%,transparent);
+  mix-blend-mode:screen;
+}
+
+.itinerary,.itinerary button { display:flex; align-items:center; justify-content:center }
+.itinerary {
+  position:relative; gap:9px; white-space:nowrap; border-radius:48px;
+  padding:7px; color:var(--type); font-variant-numeric:tabular-nums;
+}
+.itinerary button { min-height:44px; transition:color .2s,background .2s }
+.itinerary [data-step] { width:44px; border-radius:50%; color:var(--detail) }
+.itinerary [data-step] svg { width:18px; stroke-width:1.9; transform:rotate(-90deg) }
+.itinerary [data-step="-1"] svg { transform:rotate(90deg) }
+.itinerary [data-step]:hover { color:var(--type); background:var(--hover) }
+#recenter { gap:clamp(14px,1.25vw,22px); border-radius:12px }
+#recenter:hover { color:var(--flight-blue) }
+.route-stop,.route-leg { display:grid; justify-items:center; align-items:center; gap:3px; line-height:1.3 }
+.route-stop { min-width:3.2em; font-size:16px; font-weight:650 }
+.route-stop time,#distance { font:500 13px/1.25 "Segoe UI",var(--sans); color:var(--detail); letter-spacing:.04em }
+.route-leg { grid-template-columns:1fr auto 1fr; width:clamp(84px,6.7vw,124px); column-gap:8px }
+.route-leg::before,.route-leg::after {
+  content:""; width:100%; color:var(--detail); border-top:1px dashed; opacity:.63;
+}
+.route-leg::after { grid-area:1/3 }
+.route-leg svg { width:20px; height:20px; fill:var(--flight-blue); stroke:none }
+#distance { grid-column:1/-1 }
+@media(max-width:1220px) {
+  body:not(.flight) #waypoint-view .spread { width:84%; gap:2vw }
+  #waypoint-view .story { padding-left:7% }
+  #waypoint-view .story-links { gap:12px }
+  #waypoint-view .story-links a { font-size:14px; padding-inline:17px }
+}
+@media(min-width:721px) and (max-width:1000px) and (orientation:landscape) {
+  body:not(.flight) #waypoint-view .spread { width:89%; grid-template-columns:1fr 1fr }
+  body:not(.flight) #waypoint-view::before { background-size:max(109%,150svh) 100%; background-position:18% bottom }
+  #waypoint-view .story { padding-left:8% }
+  #waypoint-view .story p { font-size:14px; letter-spacing:0 }
+  #waypoint-view .story-links { gap:8px }
+  #waypoint-view .story-links a { padding-inline:14px; height:44px }
+  #waypoint-view .story-links .explore-code { padding-inline:0; font-size:13px }
+}
+@media(max-height:610px) and (min-width:721px) {
+  #waypoint-view { padding-block:calc(var(--header) + var(--nav-y) + 4px) 55px }
+  .planet { width:min(100%,max(230px,100svh - 202px),386px) }
+  #waypoint-heading { width:min(72%,24vw,320px); margin-block:6px 12px }
+  #waypoint-view .story-links { margin-top:16px }
+  #waypoint-view .story-links a { height:44px }
+  #waypoint-view .story p { font-size:clamp(14px,1.7vw,16px) }
+  body:not(.flight) .globe-tools { right:12px; bottom:12px }
+}
+@media(min-width:721px) and (max-width:1000px) and (max-height:480px) {
+  body:not(.flight) #waypoint-view::before { background-position:25% bottom; background-size:115% 100% }
+  #waypoint-view .story { padding-bottom:54px }
+  .planet { width:min(100%,max(205px,100svh - 218px)) }
+}
+@media(max-width:900px) and (orientation:portrait),(max-width:720px) {
+  #waypoint-view {
+    padding-block:calc(var(--header) + var(--nav-y) + clamp(22px,4svh,54px)) calc(var(--radio-height) + var(--radio-bottom) + 22px);
+  }
+  body:not(.flight) #waypoint-view .spread { width:min(94%,585px); grid-template-columns:1fr; gap:clamp(10px,1.9svh,24px) }
+  body:not(.flight) #waypoint-view::before {
+    --scene-height:min(100%,125vw);
+    background-position:10.6% bottom; background-size:auto var(--scene-height);
+    mask:linear-gradient(transparent,#000 37%) bottom / 100% var(--scene-height) no-repeat;
+  }
+  :root:not(.night) body:not(.flight) #waypoint-view::after { background:linear-gradient(165deg,#d5f2ffad,#e4f6ff73 38%,transparent 68%) }
+  #waypoint-view .story { padding:0; text-align:center }
+  #waypoint-view .eyebrow { font-size:14px; justify-content:center }
+  #waypoint-heading { width:min(57%,32svh,330px); margin:6px auto 13px }
+  #waypoint-view .story p { font-size:clamp(13px,3.6vw,17px); line-height:1.84; letter-spacing:0 }
+  #waypoint-view .story-links { gap:12px; margin-top:17px; justify-content:center }
+  #waypoint-view .story-links a { height:43px; font-size:14px; padding-inline:16px }
+  .planet { width:min(87vw,max(238px,100svh - 488px),520px) }
+  .globe { gap:0 }
+}
+@media(max-width:490px),(max-width:900px) and (orientation:landscape) {
+  .itinerary { gap:3px; padding:4px }
+  #recenter { gap:10px }
+  .route-stop { font-size:14px }
+  .route-stop time,#distance { font-size:12px }
+  .route-leg { width:76px; column-gap:5px }
+  .route-leg svg { height:18px; width:18px }
+}
+@media(max-width:390px),(max-width:800px) and (orientation:landscape) {
+  #waypoint-view .story-links { gap:7px }
+  #waypoint-view .story-links a { font-size:13px; padding-inline:12px }
+  #waypoint-view .story-links .explore-code { font-size:13px; padding-inline:0 }
+}
+@media(max-width:720px) and (max-height:780px) {
+  #waypoint-view { padding-top:85px }
+  #waypoint-heading { width:min(53%,210px); margin:5px auto 9px }
+  #waypoint-view .story-links { margin-top:13px }
+  #waypoint-view .story p { font-size:13px }
+  .planet { width:min(84vw,max(205px,100svh - 447px)) }
+}
+@media(max-width:355px) {
+  .itinerary [data-step] { width:36px }
+  #recenter { gap:6px }
+  #waypoint-view .story-links a { padding-inline:10px; gap:4px }
+  #waypoint-view .story p { font-size:13px }
+}
+.still #waypoint-view :is(a,svg,button),.still #voyage::before,.still #voyage::after { transition:none }
+@media(forced-colors:active) {
+  #waypoint-view { --type:CanvasText; --prose:CanvasText; --detail:CanvasText }
+}
+
+/* A full-window view shares the same globe, camera, route and soundtrack. */
+body.flight :is(.topline,.mast,#space-view,footer,.globe-tools,#waypoint-view .story) { display:none }
+.flight #waypoint-view {
+  --sky-x:50%; --sky-y:46%;
+  background:radial-gradient(ellipse 60% 62% at var(--sky-x) var(--sky-y),#fff3df,#c7def9 48%,var(--depth));
+  --diameter:min(61vw,calc(100svh - 112px),1040px);
+  padding:0; min-height:100svh; grid-template-rows:1fr;
+}
+.night .flight #waypoint-view {
+  background:radial-gradient(ellipse 59% 90% at var(--sky-x) var(--sky-y),#213956 0%,#0a1528 54%,#040915 93%);
+}
+.flight #waypoint-view::before {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+  background-image:var(--stars); background-size:1200px 900px;
+}
+.flight #waypoint-view .spread { display:block; width:100%; margin:0 }
+.flight-tools { position:absolute; inset:var(--radio-bottom) var(--radio-left) auto; align-items:center; gap:10px; z-index:3 }
+.flight .flight-tools { display:flex }
+.flight-tools :is(a,button) {
+  display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px;
+  padding:0 18px; font-size:14px; font-weight:500; color:var(--copy);
+  border-radius:32px; border:1px solid color-mix(in srgb,currentColor 19%,transparent);
+  background:color-mix(in srgb,var(--depth) 65%,transparent); backdrop-filter:blur(14px);
+}
+.flight-tools :is(a,button):hover { color:var(--ink); border-color:var(--beacon) }
+.flight-tools svg { width:18px; height:18px }
+#leave-flight { margin-right:auto; padding-left:12px; gap:5px }
+#leave-flight svg { transform:rotate(90deg) }
+#locate-flight,#flight-theme { padding:0; width:44px }
+#pause-flight svg { width:15px }
+.flight .globe {
+  display:grid;
+  grid-template-columns:1fr var(--diameter) 1fr;
+  grid-template-rows:var(--diameter) 42px 30px;
+  align-items:center; justify-items:center; gap:0;
+}
+.flight .planet { width:100%; grid-row:1; grid-column:2 }
+.flight .itinerary { grid-row:2; grid-column:2; padding:0 }
+.flight .route-stop time,.flight .route-leg::before,.flight .route-leg::after { display:none }
+.flight .route-leg { width:auto; display:flex; gap:10px }
+.flight .route-stop { font-weight:500; min-width:0 }
+.flight #voyage canvas { touch-action:pinch-zoom }
+.flight .city-time {
+  display:grid; justify-items:center; grid-row:1; color:var(--ink);
+  position:relative; z-index:1; font-variant-numeric:tabular-nums;
+}
+@media(prefers-reduced-motion:no-preference) {
+  :root:not(.still) .flight :is(.flight-tools,.city-time,.timeline) {
+    animation:flight-arrival .6s ease-out both;
+  }
+  @keyframes flight-arrival { from { opacity:0; translate:0 6px } }
+}
+.flight .origin { grid-column:1; margin-left:4vw }
+.flight .destination { grid-column:3; margin-right:4vw }
+.city-time div { display:flex; gap:12px; align-items:baseline; white-space:nowrap }
+.city-time strong { font-size:clamp(15px,1.4vw,24px); letter-spacing:.11em; font-weight:500 }
+.city-time span { font:12px/1 var(--mono); color:var(--beacon); letter-spacing:.14em; text-transform:uppercase }
+.city-time time {
+  font:300 clamp(46px,4.7vw,88px)/1.22 "Segoe UI",var(--sans);
+  font-variant-numeric:tabular-nums; letter-spacing:-.04em; margin:4px 0 10px;
+}
+.city-time small { font-size:13px; letter-spacing:.08em; color:var(--muted) }
+.flight .timeline {
+  position:relative; display:block; width:clamp(226px,24vw,355px);
+  grid-row:3; grid-column:2; --distance-flown:43.6%; --handle:var(--beacon);
+}
+.night .flight .timeline { --handle:#ffe3b4 }
+#flight-tip {
+  position:absolute; pointer-events:none; left:50%;
+  transform:translateX(-50%); bottom:calc(100% + 9px); opacity:0;
+  white-space:nowrap; font-size:14px; font-variant-numeric:tabular-nums;
+  color:var(--handle); letter-spacing:.04em;
+}
+.globe:has(.timeline.scrubbing,#flight-position:focus-visible) #recenter { opacity:0; pointer-events:none }
+.timeline.scrubbing #flight-tip,#flight-position:focus-visible + #flight-tip { opacity:1 }
+.flight #flight-position {
+  --line-shade:color-mix(in srgb,var(--ink) 20%,transparent);
+  display:block; appearance:none; width:100%; height:30px;
+  padding:0; margin:0; border:0;
+  color:var(--handle); cursor:pointer; touch-action:pan-y;
+  background:linear-gradient(to right,currentColor var(--distance-flown),var(--line-shade) var(--distance-flown)) center/100% 2px no-repeat;
+}
+#flight-position::-webkit-slider-thumb {
+  appearance:none; width:10px; height:10px; border-radius:50%;
+  background:var(--handle); box-shadow:0 0 10px color-mix(in srgb,var(--handle) 60%,transparent);
+}
+#flight-position::-moz-range-thumb { width:10px; height:10px; border:0; border-radius:50%; background:var(--handle) }
+@media(max-width:1160px) {
+  .flight .origin { margin-left:2vw }
+  .flight .destination { margin-right:2vw }
+  .city-time div { flex-direction:column; align-items:center; gap:3px }
+  .city-time span { font-size:11px }
+}
+@media(max-width:800px) and (orientation:landscape),(max-height:530px) and (orientation:landscape) {
+  .flight #waypoint-view { --diameter:min(49vw,calc(100svh - 85px)) }
+  .flight .flight-tools { inset:10px 12px auto }
+  .flight-tools :is(button,a) { min-height:37px; font-size:13px }
+  #locate-flight,#flight-theme { width:37px }
+  .city-time time { font-size:clamp(30px,4.3vw,44px); margin:3px 0 }
+  .city-time small { font-size:11px }
+  .flight .timeline { width:min(203px,44vw) }
+  .flight .itinerary { gap:0 }
+  .flight #recenter { gap:8px }
+}
+@media(max-aspect-ratio:11/10) and (min-height:531px),(max-width:670px) and (orientation:portrait) {
+  .flight #waypoint-view {
+    --sky-y:55%; --diameter:clamp(186px,min(96vw,100svh - 374px),800px);
+    padding-block:calc(var(--radio-bottom) + 56px) calc(var(--radio-bottom) + var(--radio-height) + 8px)
+  }
+  .flight .globe { grid-template-columns:1fr 1fr; width:min(100%,800px); margin:auto; grid-template-rows:auto var(--diameter) 44px 30px }
+  .flight .planet { grid-column:1/-1; grid-row:2; width:var(--diameter) }
+  .flight .itinerary { grid-column:1/-1; grid-row:3 }
+  .flight .timeline { grid-column:1/-1; grid-row:4; width:min(65vw,360px) }
+  .flight .origin,.flight .destination { margin:0 0 12px }
+  .flight .destination { grid-column:2 }
+  .city-time time { font-size:clamp(34px,7.5vw,64px); margin:3px 0 4px }
+  .city-time div { flex-direction:row; align-items:baseline; gap:7px }
+  .city-time span { font-size:10px; letter-spacing:.07em }
+  .city-time small { font-size:12px }
+  .flight-tools { gap:7px }
+  .flight-tools :is(button,a) { min-height:40px; padding-inline:13px; font-size:13px }
+  #locate-flight,#flight-theme { width:40px }
+}
+@media(max-width:391px),(max-width:720px) and (max-height:620px) {
+  #pause-flight span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  #pause-flight { padding:0; width:40px }
+}
+@media(max-width:365px),(max-width:720px) and (max-height:620px) {
+  .city-time span { display:none }
+  .city-time time { font-size:30px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .planet * { transition:none }
+}

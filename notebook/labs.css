@@ -1,0 +1,145 @@
+.lab {
+  --mono: Consolas, "SFMono-Regular", monospace;
+  position: relative;
+  container-type: inline-size;
+  margin: 1.65em 0;
+  font: 15px/1.6 "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  letter-spacing: 0;
+  border-block: 1px solid var(--line);
+}
+.lab .lab-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 11px;
+}
+.lab button {
+  padding: 4px 9px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  color: var(--muted);
+}
+.lab button:not(:disabled):hover { color: var(--blue) }
+.lab button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+.lab button:disabled { opacity: .52; cursor: default }
+.lab button[aria-pressed="true"], .lab .lab-next {
+  color: var(--blue);
+  background: var(--wash);
+  font-weight: 600;
+}
+.lab .lab-next { font-family: var(--mono); padding-inline: 15px }
+.lab .lab-counter, .lab .lab-total {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.lab .lab-total { font-size: 16px; color: var(--blue); font-weight: 600 }
+.lab .lab-lines { padding-block: 6px; background: var(--wash); border-radius: 6px }
+.lab .lab-row {
+  display: grid;
+  grid-template-columns: 2.2em 1fr auto;
+  align-items: center;
+  padding: 4px 16px;
+  font-family: var(--mono);
+  border-left: 3px solid transparent;
+}
+.lab .lab-row > span { color: var(--muted); font-size: 13px }
+.lab .lab-state { font-family: "PingFang SC", "Microsoft YaHei", sans-serif }
+.lab .lab-read { color: var(--muted) }
+.lab .lab-current {
+  color: var(--blue);
+  border-color: currentColor;
+  background: color-mix(in srgb, var(--blue) 11%, transparent);
+  font-weight: 600;
+}
+.lab .lab-current .lab-state { color: inherit }
+.lab .lab-result { padding-block: 12px; font-size: 14px }
+.lab .lab-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  background: color-mix(in srgb, #bdb877 16%, var(--paper));
+  fill: none;
+  stroke: none;
+  stroke-width: 0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lab .lab-hills { fill: #89aa7438 }
+.lab .lab-bay { fill: color-mix(in srgb, #5caecc 42%, var(--paper)); stroke: #fff9; stroke-width: 3 }
+.lab .lab-trees { stroke: #75956db0 }
+.lab .lab-buildings { stroke: #354c5b }
+.lab .lab-trail { stroke: var(--blue); stroke-width: 3.2 }
+.lab .lab-trail circle { fill: var(--paper) }
+.lab .lab-legends {
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr auto 1fr auto;
+  align-items: center;
+  padding: 14px 4px 8px;
+  column-gap: 12px;
+  text-align: center;
+}
+.lab .lab-leg {
+  position: relative;
+  color: var(--blue);
+  font-size: 13px;
+  border-bottom: 1px solid;
+  padding-bottom: 1px;
+}
+.lab .lab-leg::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  width: 7px;
+  border-bottom: 1px solid;
+  transform: rotate(38deg);
+  transform-origin: right;
+}
+.lab .lab-note { padding-bottom: 13px; font-size: 13px; color: var(--muted) }
+.lab .lab-summary { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+@container (max-width:400px) {
+  .lab .lab-legends { padding-inline: 0; column-gap: 5px; font-size: 13px }
+  .lab .lab-tools { gap: 4px; font-size: 14px }
+  .lab .lab-leg, .lab .lab-counter, .lab .lab-note { font-size: 12px }
+  .lab .lab-row { font-size: 14px; padding-inline: 8px; grid-template-columns: 1.95em 1fr auto }
+  .lab .lab-result { font-size: 13px }
+}
+.lab select {
+  background: var(--sheet); border: 1px solid var(--line); border-radius: 6px;
+  font: 14px var(--mono); color: var(--ink); padding: 8px;
+}
+.lab-cache, .lab-lookup { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; text-align: center }
+.lab-cache > div, .lab-lookup span {
+  background: var(--sheet); color: var(--muted); font-size: 14px;
+  padding: 14px 2px; border-radius: 8px; border: 1px solid var(--line);
+}
+.lab-cache strong { color: var(--ink); display: block; font-size: 16px; margin-bottom: 4px }
+.lab-cache small, .lab-lookup small { display: block; font-size: 13px; margin-top: 4px }
+.lab-cache .lab-new { border-color: var(--signal); background: var(--wash); color: var(--signal) }
+.lab-cache ~ .lab-result { padding-top: 0 }
+.lab-lookup { grid-template-columns: 1fr .44fr 1fr .44fr 1fr; align-items: center; gap: 0; color: var(--signal) }
+.lab-lookup span { color: inherit; border-color: currentColor; transition: color .4s }
+.lab-lookup small { font-family: var(--mono) }
+.lab-lookup i { position: relative; border-top: 1px solid }
+.lab-lookup i::after { content:""; position:absolute; right:2px; top:-4px; width:6px; height:6px; border:solid; border-width:1px 1px 0 0; transform:rotate(45deg) }
+.lab-lookup:not(.lab-extra) :nth-last-child(-n+2) { color: var(--muted); opacity: .5; border-style: dashed }
+@media(prefers-reduced-motion:no-preference) {
+  :root:not(.still) .lab-extra i:last-of-type::before {
+    content:""; position:absolute; left:0; top:-4px; width:7px; height:7px;
+    border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); animation:lookup-jump .6s forwards;
+  }
+  :root:not(.still) .lab-new { animation:cache-in .4s }
+}
+@keyframes lookup-jump { to { left:100%; opacity:0 } }
+@keyframes cache-in { from { opacity:0; transform:translateY(-8px) } }
+@container (max-width:400px) {
+  .lab-cache > div, .lab-lookup span, .lab-cache small, .lab-lookup small { font-size: 12px }
+  .lab-cache strong { font-size:14px }
+}

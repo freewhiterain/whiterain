@@ -1,0 +1,141 @@
+/* The lighthouse illustration at the foot of the journal opens into a full bay. */
+.after-journal {
+  display:flex; justify-content:center; align-items:center; gap:clamp(26px,4vw,64px);
+  margin-top:50px;
+}
+.after-journal .back-works { min-height:44px; margin:0 }
+.after-journal .back-works:hover { text-decoration:underline; text-underline-offset:.35em }
+#minute {
+  --coast:url(minute-day.webp); --sky-top:#1e83df; --sky-base:#93cbfa;
+  --face:#102e51; --detail:#284b6c; --accent:#115579; --track:#1342696b;
+  --start:#112f53; --start-text:white; --glow:#e7f6ff;
+  --entry-space:calc(var(--nav-y) + var(--header) + 20px);
+  position:relative; isolation:isolate; display:grid; place-items:center;
+  min-height:max(650px,100svh,45vw); padding:var(--entry-space) 0 18svh;
+  color:var(--face); outline:none;
+  background:linear-gradient(var(--sky-top),var(--sky-base) 55%);
+}
+.night #minute {
+  --coast:url(minute-night.webp); --sky-top:#020d35; --sky-base:#041f60;
+  --face:#fffcef; --detail:#d8e9ff; --accent:#ffda95; --track:#c0ddff7d;
+  --start:#ffe0a5; --start-text:#152748; --glow:#4470b1;
+}
+.minute-coast,#minute::before,#minute::after {
+  pointer-events:none; position:absolute; z-index:-1; inset:0; content:"";
+}
+#minute::before {
+  background:var(--coast) center top / auto max(170svh,85vw);
+  mask-image:linear-gradient(black,transparent 42%);
+}
+.minute-coast {
+  top:auto; height:min(100%,57vw); background:var(--coast) 12% bottom / cover no-repeat;
+  mask-image:linear-gradient(transparent,black 32%);
+}
+#minute::after {
+  background:radial-gradient(ellipse 51% 48% at 50% 40%,#eaf9ff8c,transparent 98%);
+}
+.night #minute::after { background:radial-gradient(ellipse 44% 43% at 50% 45%,#1152944d,transparent) }
+.minute-stage {
+  width:min(94%,max(518px,80svh),780px); text-align:center;
+  container-type:inline-size;
+}
+.minute-dial {
+  aspect-ratio:2; position:relative;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+  padding-bottom:1.5cqi; gap:1.55cqi;
+}
+.minute-orbit {
+  width:100%; height:100%; overflow:visible; position:absolute; inset:0;
+  color:var(--accent); stroke-width:1.5; pointer-events:none;
+}
+.minute-route { stroke:var(--track); stroke-dasharray:3 6 }
+#minute-ticks { stroke-width:1.5; stroke:var(--track) }
+#minute-marks { stroke-width:2.5; stroke:var(--accent) }
+#minute-progress { stroke-width:3; stroke:var(--accent) }
+.minute-destination { fill:var(--accent); stroke:var(--accent) }
+#minute-plane { stroke:none; filter:drop-shadow(0 3px 4px #081f4b38) }
+.night #minute-plane { filter:drop-shadow(0 0 9px #ffcf7185) }
+#minute-title {
+  font:700 clamp(18px,5.35cqi,43px)/1.35 var(--serif);
+  letter-spacing:.07em; padding-left:.07em;
+}
+#minute-readout {
+  font:300 20cqi/1.04 "Segoe UI Light","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  letter-spacing:-.046em; font-variant-numeric:tabular-nums; padding-right:.046em;
+  text-shadow:0 0 48px color-mix(in srgb,var(--glow) 32%,transparent);
+}
+#minute-cue {
+  margin:clamp(15px,3.7cqi,33px) auto 0; padding:0 10px; text-wrap:balance;
+  font-size:clamp(16px,3.1cqi,22px); line-height:1.65; letter-spacing:.025em;
+  color:var(--face); font-weight:500;
+}
+.minute-actions,#minute button { display:flex; align-items:center; justify-content:center }
+.minute-actions { margin-top:clamp(20px,4.5cqi,40px); gap:clamp(16px,4.55cqi,42px) }
+#minute button {
+  gap:.52em; border-radius:50px; min-height:46px; font-size:clamp(15px,2.72cqi,18px);
+  font-weight:600; color:var(--face); transition:background .2s,transform .2s;
+}
+#minute button svg { width:1.25em; height:1.25em; stroke-width:2 }
+#minute #minute-toggle {
+  background:var(--start); color:var(--start-text); padding-inline:1.65em;
+  min-height:clamp(49px,8.7cqi,62px); box-shadow:0 7px 22px #07193529;
+}
+.night #minute #minute-toggle {
+  background:linear-gradient(130deg,#fff2ce,#ffcf81); box-shadow:0 5px 27px #ffcd7638;
+}
+#minute button:focus-visible { outline:3px solid var(--accent); outline-offset:4px }
+#minute button[hidden] { display:none }
+#minute-privacy { font-size:14px; color:var(--detail); margin-top:18px; letter-spacing:.04em }
+@media(hover:hover) {
+  #minute button:hover { transform:translateY(-2px) }
+  #minute button:not(#minute-toggle):hover { text-decoration:underline; text-underline-offset:.35em }
+}
+#minute-example {
+  text-align:left; width:min(96%,650px); margin:auto; padding:clamp(21px,5.1cqi,44px);
+  background:#f8fcfff0; backdrop-filter:blur(18px); border-radius:22px;
+  border:1px solid #ffffffa8; box-shadow:0 12px 60px #03163124;
+}
+.night #minute-example { background:#0a1e3fda; border-color:#b4d6ff54 }
+#minute-example h3 { font:700 clamp(21px,4.45cqi,32px)/1.5 var(--serif); outline:none }
+#minute-example dl {
+  display:grid; grid-template-columns:max-content 1fr; gap:1.1em 1.6em;
+  font-size:clamp(15px,2.5cqi,17px); line-height:1.85; margin:1.35em 0 1.15em;
+}
+#minute-example dt { font-weight:600; color:var(--accent) }
+#minute-example dt span { font-size:.88em; display:block; font-weight:400 }
+#minute-example dd { margin:0; text-wrap:pretty }
+#minute #minute-back { margin-inline:auto; padding:0 1.35em; border:1px solid var(--track) }
+#minute-back svg { transform:rotate(180deg) }
+body[data-page=lockoffer] footer.wrap { background:#f4f9ff }
+.night body[data-page=lockoffer] footer.wrap { background:#071732 }
+@media(max-width:700px),(max-aspect-ratio:1/1) {
+  #minute { padding-bottom:23svh }
+  .minute-coast { height:min(65%,max(60vw,45svh)); background-position:8% bottom }
+  #minute-cue { max-width:22em; min-height:3.3em; display:grid; place-items:center }
+  .minute-actions { margin-top:16px }
+  #minute-privacy { margin-top:15px; font-size:13px }
+  .after-journal { gap:24px; margin-top:36px }
+  .after-journal .back-works { font-size:14px; gap:.4em }
+}
+@media(max-width:540px) {
+  #minute { min-height:max(580px,100svh) }
+  #minute-example dl { grid-template-columns:1fr; gap:4px }
+  #minute-example dt { margin-top:7px }
+  #minute-example dt span { display:inline; margin-left:5px }
+  #minute:has(#minute-example:not([hidden])) { padding-bottom:110px }
+  .minute-actions { gap:18px }
+  #minute #minute-toggle { padding-inline:1.25em }
+}
+@media(max-width:360px) {
+  .after-journal,.minute-actions { gap:12px }
+  #minute button { font-size:14px; gap:.3em }
+  #minute #minute-toggle { padding-inline:1em }
+  .after-journal .back-works { font-size:13px }
+}
+@media(max-height:610px) and (min-width:650px) {
+  #minute { min-height:max(540px,45vw); padding-bottom:84px }
+  .minute-stage { width:440px }
+  #minute-cue { margin-top:13px }
+  #minute-privacy { margin-top:9px }
+}
+@media(prefers-reduced-motion:reduce) { #minute button:hover { transform:none } }

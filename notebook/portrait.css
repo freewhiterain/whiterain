@@ -1,0 +1,147 @@
+/* The portrait and the rings share a square coordinate system. */
+#space-view {
+  --sky-ink:#2674ab;
+  --shine:#ba701c;
+  --rim:#2772b34a;
+  --bubble:#f6fcffed;
+  background:radial-gradient(ellipse 45% 66% at 28% 45%,#9dd2f560,transparent),
+             linear-gradient(var(--depth),var(--paper));
+}
+.night #space-view {
+  --sky-ink:#a3d8ff;
+  --shine:#ffdc9e;
+  --rim:#87caff45;
+  --bubble:#0c2442ec;
+  background:radial-gradient(ellipse 46% 64% at 28% 45%,#1b4679a6,transparent),
+             linear-gradient(var(--depth),var(--paper));
+}
+#space-view::before {
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(circle at 21% 12%,var(--shine) .8px,transparent 1.8px) 0 0 / 279px 318px,
+             radial-gradient(circle at 78% 82%,var(--sky-ink) .75px,transparent 1.45px) 0 0 / 185px 239px,
+             radial-gradient(circle at 12% 27%,var(--sky-ink) .5px,transparent 1.25px) 0 0 / 91px 113px,
+             radial-gradient(circle at 45% 64%,var(--sky-ink) .5px,transparent 1px) 0 0 / 123px 99px;
+  opacity:.52; mask-image:radial-gradient(ellipse 70% 67% at 27% 49%,black,transparent);
+}
+#space-view .spread { grid-template-columns:48fr 52fr; gap:6vw }
+.astrolabe {
+  position:relative; margin:auto; width:min(100%,570px); aspect-ratio:1;
+  color:var(--sky-ink);
+}
+.sky-dial { width:100%; height:100%; overflow:visible; stroke:var(--rim); stroke-width:.85 }
+.path-ring { stroke-width:1.15 }
+.shooting { animation:stellar-turn 38s linear infinite; color:var(--shine) }
+.shooting.reverse { animation:stellar-turn 57s linear -20s infinite reverse; color:var(--sky-ink) }
+.ray { stroke:currentColor; stroke-width:1.35; opacity:.62 }
+.spark { fill:currentColor; stroke:none; filter:drop-shadow(0 0 4px currentColor) }
+@keyframes stellar-turn { to { transform:rotate(1turn) } }
+.self-image {
+  position:absolute; inset:23%; width:54%; height:54%; border-radius:50%; padding:0;
+  box-shadow:0 0 0 1px var(--rim),0 0 26px #8acfff24,0 18px 60px #00357726;
+}
+.self-image img { display:block; width:100%; height:100%; border-radius:50% }
+.orbiter {
+  position:absolute; transform:translate(-50%,-50%);
+  display:grid; place-items:center; width:clamp(38px,3.6vw,59px); aspect-ratio:1;
+  border-radius:50%; color:var(--sky-ink); background:var(--bubble);
+  border:1px solid var(--rim); box-shadow:0 3px 20px #022a5419, inset 0 0 15px #77baff13;
+  font-size:clamp(15px,1.25vw,20px); transition:color .25s, box-shadow .25s, border-color .25s;
+}
+.orbiter:nth-of-type(3n + 2) { color:var(--shine) }
+.orbiter span {
+  position:absolute; top:calc(100% + 5px); left:50%; transform:translateX(-50%);
+  color:var(--copy); font:500 clamp(12px,.95vw,16px)/1.4 "Segoe UI",var(--sans);
+  white-space:nowrap; text-shadow:0 0 3px var(--depth),0 0 10px var(--depth);
+}
+.orbiter:is(:hover,:focus-visible,[aria-pressed=true]) {
+  color:var(--shine); border-color:currentColor; box-shadow:0 0 22px #ffb25059;
+}
+.orbiter[aria-pressed=true] span { color:var(--shine) }
+#space-view .story { margin-top:-1%; padding:0 }
+#space-view .story p { max-width:25em; text-wrap:balance }
+#space-view .story-links button:not(.primary) { font-size:15px }
+.footprints {
+  position:absolute; bottom:33px; left:50%; transform:translateX(-50%); color:var(--muted);
+  display:grid; justify-items:center; gap:6px; font-size:13px; letter-spacing:.14em;
+}
+.footprints svg { animation:descend 2.5s ease-in-out infinite }
+
+/* The four moments are drawn from the four quadrants of one watercolor sheet. */
+#sketchbook {
+  display:grid; align-items:center; padding-block:clamp(104px,9vw,156px) clamp(100px,10vw,180px);
+  background:var(--paper); min-height:min(100svh,890px);
+}
+#sketchbook .spread { grid-template-columns:34fr 66fr; gap:6vw; max-width:1180px }
+.album { padding-left:10% }
+.album h2 { font-size:clamp(32px,3vw,52px); margin-bottom:24px }
+.moments { display:grid; justify-items:start }
+.moments button {
+  text-align:left; position:relative; padding:13px 0 13px 32px;
+  font-size:clamp(16px,1.22vw,21px); color:var(--muted);
+}
+.moments button::before {
+  position:absolute; content:''; left:6px; top:0; bottom:0;
+  border-left:1px solid color-mix(in srgb,var(--blue) 35%,transparent);
+}
+.moments button:first-child::before { top:50% }
+.moments button:last-child::before { bottom:50% }
+.moments button::after {
+  position:absolute; content:''; left:1px; top:50%; transform:translateY(-50%);
+  border-radius:50%; border:1px solid currentColor; width:9px; height:9px; background:var(--paper);
+}
+.moments button[aria-pressed=true] { color:var(--accent); font-weight:600 }
+.moments button[aria-pressed=true]::after { background:currentColor; box-shadow:0 0 14px #ffb1407a }
+.moments button:hover { color:var(--blue) }
+.studio {
+  position:relative; background:url(postcards.webp) right top/201% 201%;
+  border-radius:18px; aspect-ratio:1.5; overflow:hidden;
+}
+.rainfall::before {
+  content:''; position:absolute; inset:0;
+  clip-path:polygon(32% 0,89% 0,89% 62%,54% 62%,55% 50%,32% 50%);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='143' height='137'%3E%3Cpath stroke='%23e6f5ff' stroke-opacity='.47' stroke-width='.8' d='M7 4l-1 8m25 17-2 14m11 33-1 7m45 18-1 6m35 2-1 8m-8-71-2 12M54 4l-1 5m19 39-1 8m65 12-2 14M14 99l-2 11'/%3E%3C/svg%3E");
+  animation:falling-rain 1.5s linear infinite;
+}
+@keyframes falling-rain { to { background-position:-143px 1096px } }
+.instant figcaption {
+  color:var(--copy); font-size:clamp(15px,1.12vw,18px); margin-top:22px; line-height:1.9; min-height:5.6em;
+}
+.instant figcaption :is(a,button) {
+  width:fit-content; color:var(--beacon); display:flex; align-items:center; gap:9px;
+  font-size:15px; margin-top:10px; min-height:37px;
+}
+.instant figcaption :is(a,button):hover { text-decoration:underline; text-underline-offset:5px }
+.still :is(.shooting,.footprints svg),.still .rainfall::before { animation:none }
+@media (prefers-reduced-motion:reduce) {
+  .shooting,.footprints svg,.rainfall::before { animation:none }
+}
+@media(max-width:1050px) {
+  #space-view .spread { gap:5vw }
+  #space-view .story-links { gap:14px }
+  #space-view .story-links .primary { padding-inline:18px }
+  .album { padding-left:3% }
+}
+@media(max-width:720px),(max-width:900px) and (orientation:portrait) {
+  #space-view .spread,#sketchbook .spread { grid-template-columns:1fr; gap:42px }
+  #space-view { padding-block:98px 154px }
+  #space-view .story { margin:0 }
+  #space-view h1 { font-size:clamp(27px,7vw,38px); margin:11px 0 }
+  .astrolabe { width:min(89%,360px) }
+  .orbiter { width:36px; font-size:14px }
+  .orbiter span { font-size:12px; top:calc(100% + 4px) }
+  .footprints { bottom:92px }
+  #sketchbook .spread { gap:24px }
+  .album { padding:0 }
+  .album h2 { margin-bottom:16px; font-size:29px }
+  .moments { grid-template-columns:1fr 1fr; justify-items:center; gap:4px }
+  .moments button { padding:9px 0; font-size:14px; min-height:42px }
+  .moments button::before { display:none }
+  .moments button::after { display:none }
+  .moments button[aria-pressed=true] { text-decoration:underline; text-underline-offset:7px }
+  .instant figcaption { text-align:left; margin-top:15px; min-height:7em }
+}
+@media(max-width:370px) {
+  #space-view .story-links { gap:11px }
+  #space-view .story-links .primary { padding-inline:12px }
+  .orbiter { width:32px; font-size:13px }
+}

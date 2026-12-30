@@ -1,0 +1,303 @@
+/* Travel album — the three full-size paintings also supply the postcard. */
+.flight #planning { display:none }
+#planning:focus,#postcard:focus { outline:none }
+#planning {
+  --nav-gap:calc(var(--header) + var(--nav-y) + 18px);
+  --album-bg:#f5f9fd; --album-ink:#112e4d; --track:#abc4d6; --noon:#ad641e;
+  --folio:Georgia,"Songti SC","Source Han Serif SC","Noto Serif CJK SC",STSong,SimSun,serif;
+  background:var(--album-bg); color:var(--album-ink);
+}
+.night #planning {
+  --album-bg:#091a30; --album-ink:#f2f7ff; --track:#466482; --noon:#ffd393;
+}
+.daybook {
+  width:min(83%,1360px); margin:auto; min-height:100svh; display:flex; flex-direction:column; justify-content:center;
+  padding-block:calc(var(--header) + var(--nav-y) + clamp(28px,5svh,72px)) var(--nav-gap);
+}
+.album-heading,.album-controls,.day-stops li div,.letter-tools,.letter-actions,.journey-more,
+.letter label,.letter button,.journey-more a,.panorama .to-letter { display:flex; align-items:center }
+.album-heading { gap:1em; margin-bottom:clamp(18px,2.9svh,32px) }
+#planning h2 {
+  font:700 clamp(32px,2.74vw,48px)/1.26 var(--folio); letter-spacing:.058em;
+}
+.airmail { width:clamp(92px,8vw,130px); height:auto; color:var(--beacon); stroke-width:1.9 }
+.album-controls { gap:12px; margin-left:auto }
+.album-controls span { font:italic 18px Georgia,serif; color:var(--muted); word-spacing:.22em; margin-right:10px }
+.album-controls b { font-size:1.38em; color:var(--album-ink); font-weight:400 }
+.album-controls button {
+  width:43px; height:43px; display:grid; place-items:center; border-radius:50%;
+  border:1px solid color-mix(in srgb,currentColor 26%,transparent); transition:background .25s,color .25s;
+}
+.album-controls button:hover { background:var(--album-ink); color:var(--album-bg) }
+#prev-city svg { transform:rotate(180deg) }
+.panoramas {
+  display:flex; gap:clamp(13px,1.3vw,22px); height:clamp(306px,min(48svh,32vw),506px);
+}
+.panorama {
+  --inset:clamp(20px,1.85vw,32px); position:relative; isolation:isolate; overflow:hidden;
+  min-width:0; flex:1 1 0; border-radius:clamp(15px,1.3vw,22px);
+  text-align:left; white-space:nowrap; color:white; background:#134860;
+  transition:flex-grow .72s cubic-bezier(.24,.75,.21,1);
+}
+.panorama.selected { flex-grow:2.72 }
+.panorama:hover { color:white }
+.panorama img,.panorama::before {
+  position:absolute; width:100%; height:100%; inset:0; z-index:-2;
+  object-fit:cover; object-position:center 44%; transition:scale .8s;
+}
+.panorama::before {
+  content:""; z-index:-1; background:linear-gradient(0deg,#04172aea,rgba(4,18,42,.45) 22%,transparent 46%);
+}
+.panorama .place {
+  position:absolute; left:var(--inset); bottom:var(--inset); line-height:1.22;
+  display:flex; gap:.75em; align-items:baseline; text-shadow:0 2px 8px #051e3966;
+  transition:bottom .45s;
+}
+.place strong { font:700 clamp(27px,2.1vw,38px)/1.16 var(--folio); letter-spacing:.07em }
+.place i { font:italic clamp(18px,1.48vw,26px) Georgia,serif; color:#fffdf3 }
+.panorama.selected .place { bottom:calc(var(--inset) + 2em) }
+.selected .place strong { font-size:clamp(36px,3vw,54px) }
+.selected .place i { font-size:clamp(22px,1.8vw,34px) }
+.city-line,.panorama .to-letter {
+  position:absolute; bottom:var(--inset); opacity:0; translate:0 6px;
+  transition:opacity .14s,translate .14s; font-size:clamp(14px,1.04vw,18px);
+}
+.city-line { left:var(--inset); letter-spacing:.035em; line-height:1.4; text-shadow:0 1px 3px #081428a8 }
+.panorama .to-letter {
+  right:var(--inset); gap:.55em; font-size:clamp(14px,1vw,17px); line-height:1;
+  border:1px solid #ffffff70; background:#051b2b52; border-radius:30px; padding:.82em 1.26em;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+}
+.to-letter svg { width:1.25em; height:auto }
+.panorama.selected :is(.city-line,.to-letter) {
+  opacity:1; translate:0 0; transition:opacity .35s .24s,translate .35s .24s,background .25s;
+}
+@media(hover:hover) {
+  .panorama:hover img { scale:1.045 }
+  .panorama:hover .to-letter { background:#0c243cbd }
+}
+.day-stops {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:4%; list-style:none;
+  margin:clamp(25px,4svh,48px) 0 0; padding:0 .25%;
+}
+.day-stops li { min-width:0 }
+.day-stops li div { gap:.76em; font-size:clamp(16px,1.25vw,21px); line-height:1.45 }
+.day-stops li div::after { content:""; flex:1; margin-left:.6em; border-top:1px dashed var(--track) }
+.day-stops li:last-child div::after { border-top-style:solid }
+.day-stops svg { stroke-width:1.65; color:var(--noon) }
+.day-stops time { color:var(--beacon); font:italic 1.14em Georgia,serif }
+.day-stops strong { font-weight:600 }
+.day-stops p {
+  color:var(--copy); font-size:clamp(14px,1.04vw,17px); letter-spacing:.03em;
+  padding-left:calc(clamp(16px,1.25vw,21px) * 2.08); margin-top:.48em;
+}
+
+/* Keep the writing surface and print separate, including in night mode. */
+#postcard {
+  --desk:url(desk-day.webp); --wood:#ffebca; --rule:#39516947; --pen:#193750; --pencil:#31516c;
+  position:relative; isolation:isolate; color:var(--pen); background:var(--wood);
+  display:grid; align-items:center; min-height:clamp(534px,41vw,780px); padding:clamp(85px,7vw,150px) 0;
+  scroll-margin-top:var(--nav-gap);
+}
+.night #postcard {
+  --desk:url(desk-night.webp); --wood:#04162e; --rule:#a3bddd63; --pen:#eff6ff; --pencil:#b4d4f5;
+}
+#postcard::before { content:""; position:absolute; z-index:-1; inset:0; background:var(--desk) center / 100% 100% no-repeat }
+.writing-desk {
+  width:min(77%,1300px); margin:auto; display:grid; gap:9%; align-items:center;
+  grid-template-columns:minmax(0,1.54fr) minmax(300px,1fr);
+}
+.travel-print {
+  position:relative; rotate:-3.2deg; aspect-ratio:1.8; background:#fffaf0; color:#193750;
+  box-shadow:0 1px 0 #ebdcbe,0 3px 5px #41241326,0 16px 34px #50280542;
+}
+.night .travel-print { box-shadow:0 1px 0 #ebdcbe,0 3px 8px #0004,0 18px 52px #0008 }
+.travel-print canvas { width:100%; height:auto; display:block }
+.travel-print p { position:absolute; top:45%; width:100%; text-align:center; padding:0 5% }
+.letter { position:relative; width:100%; max-width:430px }
+.letter-tools { justify-content:space-between; margin:clamp(14px,1.45vw,28px) 0 6px; color:var(--pencil); font-size:15px }
+.letter :is(button,label) { gap:.54em }
+.letter :is(button,label) svg { width:1.18em; height:auto }
+.letter-tools label { cursor:text }
+.letter button { min-height:40px }
+.letter button:hover:not(:disabled) { color:var(--pen); text-decoration:underline; text-underline-offset:.33em }
+#greeting {
+  display:block; --row:2.18em; color:inherit; font:clamp(18px,1.38vw,24px)/var(--row) "Kaiti SC",STKaiti,KaiTi,DFKai-SB,var(--folio);
+  background:linear-gradient(transparent calc(100% - 1px),var(--rule) 1px) 0 0 / 100% var(--row);
+  border:0; letter-spacing:.045em; padding:0; width:100%; height:calc(3 * var(--row)); resize:none;
+  border-radius:0; outline-offset:6px; caret-color:var(--pen);
+}
+#letter-status { color:var(--pen); font-size:13px; padding:.6em 0; min-height:2.6em }
+.letter-actions { gap:clamp(18px,2.1vw,36px); font-size:clamp(15px,1.05vw,18px) }
+#save-letter {
+  background:var(--pen); color:var(--wood); padding:0 1.55em; border-radius:30px;
+  min-height:3.18em; font-weight:600; transition:translate .22s,box-shadow .22s;
+}
+#save-letter:hover:not(:disabled) { translate:0 -2px; text-decoration:none; box-shadow:0 4px 18px #14243433 }
+#save-letter:disabled { opacity:.54; cursor:default }
+.journey-more { justify-content:center; gap:38px; padding:30px 0; background:var(--depth) }
+.journey-more a { min-height:44px; gap:.55em; font-size:15px }
+.journey-more a:hover { text-decoration:underline; text-underline-offset:.28em }
+
+body:has(#planning.in-view) > #radio { --radio-height:54px; --radio-cover:40px }
+body:has(#planning.in-view) > #radio .radio-caption { display:none }
+body:has(#planning.in-view) > #radio[data-track] #radio-open { width:42px; padding:0; justify-content:center }
+body:has(#planning.in-view) > #radio #radio-open .equalizer { padding-top:0 }
+
+@media(max-width:1160px) {
+  .daybook { width:88% }
+  .writing-desk { width:81%; gap:6% }
+  .panorama { --inset:18px }
+  .panorama:not(.selected) .place { align-items:flex-start; flex-direction:column; gap:4px }
+  .panorama .to-letter { padding:.85em 1em }
+}
+@media(max-width:950px) {
+  .daybook { width:90%; min-height:auto; padding-top:calc(var(--header) + var(--nav-y) + 32px) }
+  .panoramas { height:clamp(265px,40vw,370px) }
+  .panorama .to-letter { top:var(--inset); bottom:auto; background:#04192d6b }
+  .day-stops { gap:3% }
+  .day-stops li div { gap:.52em }
+  .day-stops p { padding-left:0; font-size:13px }
+  .writing-desk { width:84%; grid-template-columns:minmax(0,1fr) 265px; gap:6% }
+  .letter-actions { gap:18px; font-size:14px }
+  .letter-tools { font-size:14px }
+  #postcard { min-height:0; padding-block:70px }
+}
+@media(max-width:740px) {
+  #planning { --nav-gap:calc(var(--header) + var(--nav-y) + 8px) }
+  .daybook { padding-top:calc(var(--nav-gap) + 17px); width:min(91%,580px) }
+  #planning h2 { font-size:clamp(26px,6.9vw,34px) }
+  .album-heading { gap:10px; margin-bottom:17px }
+  .airmail { width:clamp(55px,14vw,85px) }
+  .album-controls { gap:9px }
+  .album-controls span { display:none }
+  .album-controls button { width:39px; height:39px }
+  .panoramas {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px;
+    grid-template-rows:min(62vw,286px) min(30vw,150px); height:auto;
+  }
+  .panorama { --inset:15px; border-radius:14px }
+  .panorama.selected { grid-area:1/1/2/3 }
+  .panorama.selected .place { bottom:calc(var(--inset) + 1.64em) }
+  .selected .place strong { font-size:32px }
+  .selected .place i { font-size:21px }
+  .panorama:not(.selected) .place { flex-direction:row; gap:8px; align-items:baseline; bottom:12px; left:13px }
+  .place strong { font-size:22px }
+  .place i { font-size:16px }
+  .panorama:not(.selected)::before { background:linear-gradient(0deg,#071834d9,transparent 69%) }
+  .panorama:not(.selected) img { object-position:50% 32% }
+  .panorama .to-letter { font-size:13px; padding:.78em .91em; top:12px; right:12px }
+  .city-line { font-size:13px }
+  .day-stops { display:flex; gap:23px; flex-direction:column; padding:0 max(1.3%,42px - 4.5vw); margin:26px 0 0 }
+  .day-stops li { position:relative; padding-left:34px }
+  .day-stops li div { gap:.8em }
+  .day-stops svg { position:absolute; left:0; width:21px }
+  .day-stops li:not(:last-child)::after {
+    content:""; position:absolute; top:27px; bottom:-18px; left:10px; border-left:1px dashed var(--track);
+  }
+  .day-stops li div::after { display:none }
+  .day-stops p { margin-top:3px; font-size:14px }
+  #postcard { padding:clamp(60px,16vw,104px) 0 94px }
+  #postcard::before {
+    background-image:var(--desk),var(--desk);
+    background-position:left top,right bottom; background-size:auto 54%,auto 54%;
+    mask-image:linear-gradient(#000 32%,transparent 46% 54%,#000 69%);
+  }
+  .writing-desk { width:min(84%,474px); grid-template-columns:1fr; gap:clamp(32px,8vw,42px) }
+  .letter { width:min(100%,372px); margin:auto; padding-left:max(0px,41px - 8vw) }
+  .letter-tools { margin:8px 0 0 }
+  #greeting { font-size:18px; --row:2em }
+  .letter-actions { gap:8% }
+  .journey-more { padding:20px 0; gap:26px }
+  .journey-more a { font-size:14px }
+  body:has(#planning.in-view) > #radio[data-track].at-edge:not(:focus-within,:has([aria-expanded=true])) {
+    translate:calc(-100% - var(--radio-left) + 36px) 0;
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    :root:not(.still) body[data-page=waypoint] > #radio[data-track] {
+      transition:translate .23s,background .22s,border-color .22s,box-shadow .22s;
+    }
+  }
+}
+@media(max-width:370px) {
+  .place i { font-size:14px }
+  .airmail { width:44px }
+  .city-line { letter-spacing:0 }
+  .letter-actions { gap:15px }
+  #save-letter { padding-inline:1.2em }
+}
+/* On short phones leave the lower left corner free for the radio. */
+@media(max-width:740px) and (max-height:750px) {
+  #postcard { padding-top:clamp(30px,calc(30svh - 147px),60px) }
+  .writing-desk { gap:18px }
+  .travel-print { width:min(100%,clamp(220px,calc(100svh - 340px),386px)); margin:auto }
+  #greeting { --row:1.82em }
+  .letter-tools { margin:2px 0 0 }
+  #letter-status:empty { min-height:20px }
+}
+.still #planning * { transition:none }
+@media(prefers-reduced-motion:reduce) {
+  #planning * { transition:none }
+}
+
+/* The detail view shares WayPoint's wordmark and alpine railway artwork. */
+.inner.project { width:min(100%,1040px); margin-top:0 }
+.project-nav,.project-nav a { display:flex; align-items:center }
+.project-nav { justify-content:space-between; margin-bottom:10px }
+.project-nav a { gap:7px; min-height:44px; color:var(--beacon); font-size:15px }
+.project-nav a:hover { text-decoration:underline; text-underline-offset:.28em }
+.project-nav a:first-child svg { transform:rotate(180deg) }
+.project-nav a:last-child svg { width:16px }
+.project-cover {
+  --panel:#ebf5ff; --train:url(express-day.webp);
+  position:relative; isolation:isolate; overflow:hidden; border-radius:22px;
+  background:var(--panel); padding:clamp(26px,3.5vw,45px);
+}
+.night .project-cover { --panel:#0e2646; --train:url(express-night.webp) }
+.project-cover::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:var(--train) right 76% / cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent 6%,#0001 40%,#000 70%);
+}
+.project-cover h1 { position:relative; width:clamp(190px,20vw,235px); margin-left:-4px }
+.project-cover h1 span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.project-cover p { width:50%; max-width:29em; font-size:16px; line-height:1.9; text-wrap:pretty; margin-top:13px }
+.project-cover .links { margin-top:13px }
+.project-cover .links a { min-height:36px; font-weight:600; color:var(--beacon) }
+.project .group { font-size:clamp(20px,1.8vw,24px); margin:36px 0 16px; letter-spacing:.015em }
+.project .flow { border-radius:18px }
+.project .stages { padding-block:26px 20px }
+.project #stage-info { padding:20px clamp(18px,3vw,32px) }
+.project #stage-info p { min-height:3.7em }
+.project-entries { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 4% }
+.project-entries .row { gap:16px }
+.project-entries .row h3 { text-wrap:pretty }
+.project-entries .row:hover h3 { color:var(--blue) }
+.project-entries .picture { width:25%; aspect-ratio:1.52; border-radius:10px }
+.project-entries .row .topic { display:none }
+body[data-page=waypoint] footer.wrap { padding-bottom:calc(var(--radio-height) + var(--radio-bottom) + 26px) }
+@media(max-width:1060px) {
+  .project-cover p { width:53%; font-size:15px }
+  .project-cover::before { background-size:auto 105%; mask-image:linear-gradient(90deg,transparent 23%,#0001 51%,#000 70%) }
+  .project-entries { grid-template-columns:1fr }
+  .project-entries .picture { width:105px }
+}
+@media(max-width:790px) {
+  body[data-page=waypoint].inside #page { padding-top:0 }
+  .project-cover { padding:clamp(19px,5vw,30px); padding-bottom:clamp(146px,37vw,247px); border-radius:18px }
+  .project-cover p { width:auto; max-width:none; font-size:15px; margin-top:10px }
+  .project-cover .links { margin-top:6px }
+  .project-cover::before {
+    inset:auto 0 0; height:clamp(177px,43vw,286px);
+    background-position:right bottom; background-size:cover;
+    mask-image:linear-gradient(transparent,#000 39%);
+  }
+  .project .group { margin-top:28px }
+  .project .stages { padding-block:20px 15px }
+  .project-entries .picture { width:24% }
+  .project-entries .row { gap:12px }
+  .project .stages button { font-size:13px }
+  .project #stage-info { padding:15px; font-size:14px }
+  .project #stage-info a { word-break:break-all }
+  .project-nav a { font-size:14px }
+}

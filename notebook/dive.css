@@ -1,0 +1,247 @@
+/* The stops move with the document. Only the view through the camera is sticky. */
+.descent {
+  position:relative;
+  height:calc(440svh + 100dvh);
+  background:#00142c;
+  color:#fff;
+  font-family:var(--serif);
+}
+.dive-stops { position:absolute; inset:0; pointer-events:none }
+.dive-stops i { display:block; height:1px; position:absolute; width:1px }
+#surface { top:100svh }
+#jellyfish { top:200svh }
+#works { top:300svh }
+#galaxy { top:400svh }
+.dive-camera {
+  position:sticky;
+  top:0;
+  overflow:hidden;
+  height:100dvh;
+  isolation:isolate;
+  background:#00274a;
+}
+body:not(.retreat) #shore,.retreat .descent { display:none }
+.dive-art,.dive-art>div,.sky-bay img,.tide img,.plankton,.dive-chapter {
+  position:absolute; inset:0;
+}
+.dive-art,.plankton { pointer-events:none; user-select:none }
+.plankton,.sky-bay img,.tide img { width:100%; height:100% }
+.dive-chapter:not(.overture),.shoal,.tide,.sunbeams { opacity:0; visibility:hidden }
+.dive-camera :focus-visible { outline-color:currentColor }
+.dive-camera a:hover { color:inherit }
+.dive-art .open-ocean {
+  background:#001529 url(dive/ocean.webp) center top / cover;
+  transform-origin:32% 0;
+}
+.sky-bay img,.tide img { object-fit:cover; object-position:59% 58% }
+.sky-bay {
+  background:linear-gradient(#8aade3,#ffe6d3 58%,#07365e 78%);
+  transform-origin:63.5% 58%;
+  --blend:linear-gradient(#000 var(--shore-end,100%),transparent);
+}
+.tide img { object-position:59% 23% }
+.tide {
+  transform-origin:63.5% 23%;
+  --blend:linear-gradient(var(--crest-fade,transparent 50%,#000 65%),#000 77%,transparent);
+}
+.sky-bay,.tide {
+  -webkit-mask-image:var(--blend);
+  mask-image:var(--blend);
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+}
+.sky-bay .moon,.tide .moon { opacity:0; transition:opacity 1.15s }
+.night :is(.sky-bay,.tide) .moon { opacity:1 }
+.dive-art .sunbeams {
+  inset:-6% -8%;
+  background:conic-gradient(from 137deg at 54% -9%,transparent 0deg,#88e4ff12 9deg, transparent 14deg,
+    #77c4ff13 22deg,transparent 29deg,#91ceff19 37deg, transparent 42deg,#b4e8ff29 52deg,
+    transparent 56deg, #91ceff0c 69deg,#84d7ff24 72deg,transparent 80deg);
+  mask-image:linear-gradient(#000,transparent 84%);
+  transform-origin:54% 0;
+  animation:refraction 13s ease-in-out infinite alternate;
+}
+@keyframes refraction { to { transform:translate3d(-4%,0,0) rotate(-6deg) } }
+
+/* The title and typing cursor are selectable, separate from the sky. */
+.overture {
+  inset:27% auto auto 13.2%;
+  color:#071534;
+  font-size:clamp(16px,min(1.62vw,3.1svh),34px);
+  transition:color .65s;
+}
+.night .overture { color:#f7f8ff; text-shadow:0 1px 12px #0006 }
+.overture h1 {
+  margin-left:-.015em;
+  font:400 clamp(56px,min(6.4vw,11.5svh),156px)/1.16 Georgia,"Times New Roman",serif;
+  letter-spacing:-.015em;
+  white-space:nowrap;
+}
+#tagline { position:relative; margin:.48em 0 1em; letter-spacing:.028em; white-space:nowrap; -webkit-text-stroke:.018em }
+#tagline.typing > :first-child { opacity:0 }
+#tagline .typed { position:absolute; inset:0 }
+#tagline .pinyin { font:400 .86em/1 var(--mono); text-decoration:underline; text-underline-offset:.15em }
+#tagline .typed::after {
+  content:""; display:inline-block; vertical-align:-.1em; width:1px; height:1em;
+  background:currentColor; animation:caret-blink 1s ease-in-out infinite;
+}
+@keyframes caret-blink { 0%,40%,100% { opacity:1 } 65%,80% { opacity:.1 } }
+.first-links { display:flex; gap:2em; font-size:max(.82em,15px) }
+.first-links a { padding:.32em 0; position:relative; -webkit-text-stroke:.02em }
+.first-links a::before {
+  content:""; position:absolute; inset:auto 0 .18em; height:1px;
+  background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .34s;
+}
+.first-links a:first-child::before,.first-links a:hover::before { transform:scaleX(1) }
+.first-links span,.journal span { display:inline-block; font-family:var(--sans); transition:transform .28s }
+.first-links a:first-child:hover span { transform:translateY(4px) }
+.first-links a+a:hover span,.journal a:hover span { transform:translate(3px,-3px) }
+
+/* Sun shafts, jellyfish and lettering move at separate distances. */
+.shoal img {
+  position:absolute;
+  width:min(67vw,108svh);
+  top:16%; right:16%;
+  animation:drift 8s ease-in-out infinite alternate;
+}
+.shoal img:nth-child(2),.shoal img:nth-child(3) { width:11%; opacity:.36; filter:blur(3px) }
+.shoal img:nth-child(2) { top:49%; right:8%; animation-delay:-4s }
+.shoal img:nth-child(3) { top:65%; right:15%; width:8%; animation-duration:11s }
+@keyframes drift { to { translate:1.3vw -2.5svh; rotate:2deg } }
+.breath {
+  inset:46% auto auto 15%; letter-spacing:.21em;
+  font-size:clamp(21px,1.83vw,42px); text-shadow:0 1px 7px #00204e;
+}
+
+/* The orbit's coordinates share the exact same reference box as the painting. */
+.field-notes { background:#000d1d; isolation:isolate }
+.orbits {
+  position:absolute;
+  width:max(min(100%,223dvh),130dvh); left:66%; top:46%;
+  aspect-ratio:1672/941; translate:-66% -46%;
+  background:url(dive/abyss.webp) center / 100% 100% no-repeat;
+}
+.orbits::before {
+  content:""; position:absolute; inset:-1px;
+  background:linear-gradient(transparent 76%,#000d1d 100%);
+}
+.satellite {
+  position:absolute; display:grid; place-items:center;
+  width:max(8%,76px); height:max(10%,55px);
+  translate:-50% -50%; isolation:isolate;
+}
+.satellite img {
+  display:block; width:30%; height:auto;
+  transition:transform .48s;
+  filter:drop-shadow(0 0 10px #8dd6ff40);
+}
+.satellite.saturn img { width:61% }
+.satellite span {
+  position:absolute; top:81%; font-size:clamp(14px,1.06vw,22px);
+  text-shadow:0 1px 4px #000,0 0 8px #000; white-space:nowrap;
+}
+.satellite:is(:hover,:focus-visible) img { transform:scale(1.23) }
+.satellite:is(:hover,:focus-visible) span { text-decoration:underline; text-underline-offset:.28em }
+.saturn { left:81%; top:25% }
+.larimar { left:46%; top:63% }
+.journal {
+  position:absolute; top:32.2%; left:11%;
+  font-size:clamp(15px,min(1.38vw,2.7svh),30px);
+  text-shadow:0 1px 5px #0009;
+}
+.journal i { font-size:1.08em }
+.journal h2 {
+  font-size:2.36em; font-weight:400; line-height:1.35;
+  margin:.06em 0 .43em -.06em; letter-spacing:.045em;
+}
+.journal>a { display:block; padding:.68em 0; letter-spacing:.022em }
+.journal>a+a { border-top:1px solid #ffffff7d }
+.journal a:hover { color:#afe6ff }
+.journal span { margin-left:.19em }
+
+/* The five long marks are links. The moving needle is purely visual. */
+.depth-scale,.dive-next { opacity:var(--tail,1) }
+.ashore :is(.depth-scale,.dive-next) { visibility:hidden }
+.depth-scale {
+  display:flex; flex-direction:column;
+  position:absolute; right:.4%; top:19%; height:53%; width:clamp(72px,6vw,117px);
+  color:white; text-shadow:0 1px 5px #183957ae; filter:drop-shadow(0 1px 3px #08214d55);
+}
+.depth-scale a { position:relative; flex:1 }
+.depth-scale a::before,.depth-scale a::after {
+  content:""; position:absolute; right:62%; top:50%;
+  background:currentColor; height:1px; width:12%; transition:width .2s;
+}
+.depth-scale a::after {
+  width:6%; box-shadow:0 1.77svh,0 3.54svh,0 -1.77svh,0 -3.54svh; opacity:.8;
+}
+.depth-scale a:is(:hover,:focus-visible,[aria-current])::before { width:23%; height:1.5px }
+.depth-scale>span {
+  position:absolute; left:42%; top:10%; translate:0 -50%; font-size:clamp(14px,1.15vw,24px);
+  font-variant-numeric:tabular-nums; pointer-events:none; white-space:nowrap;
+}
+.dive-next {
+  position:absolute; bottom:var(--radio-bottom); left:50%; translate:-50%;
+  display:grid; place-items:center; height:var(--radio-height); width:52px;
+}
+.dive-next svg { height:clamp(27px,4svh,46px); width:auto; stroke-width:1.4; filter:drop-shadow(0 1px 5px #00184487) }
+.dive-next:hover svg { animation:sink 1.5s ease-in-out infinite }
+@keyframes sink { 50% { transform:translateY(5px) } }
+
+@media (min-aspect-ratio:2/1) {
+  .orbits { top:46%; left:64% }
+  .journal { top:29% }
+}
+@media (max-aspect-ratio:4/3) {
+  .overture { left:9% }
+  .journal { left:6%; font-size:clamp(14px,1.7vw,22px) }
+  .shoal img:first-child { width:82%; top:24%; right:9% }
+  .breath { left:10%; top:45% }
+}
+@media (max-aspect-ratio:1/1) {
+  .overture { top:24%; left:8%; font-size:clamp(14px,3.97vw,25px) }
+  .overture h1 { font-size:min(13.8vw,109px) }
+  #tagline { margin:.8em 0 1.12em }
+  .first-links { font-size:max(.92em,15px) }
+  .shoal img:first-child { top:29%; width:min(128%,98svh); right:max(13%,56px) }
+  .shoal img:nth-child(2) { top:65%; width:20%; right:15% }
+  .shoal img:nth-child(3) { top:73%; width:14%; right:6% }
+  .breath { left:9%; top:23%; font-size:clamp(19px,4.5vw,32px) }
+  .orbits {
+    width:min(141%,113svh); top:62%; left:49%;
+    mask-image:linear-gradient(transparent,#000 14% 80%,transparent),
+               linear-gradient(90deg,transparent,#000 10% 90%,transparent);
+    mask-composite:intersect;
+  }
+  .satellite { width:15%; height:18% }
+  .satellite span { font-size:clamp(12px,3vw,18px); top:78% }
+  .journal { left:10%; top:15%; font-size:clamp(15px,min(4vw,2.3svh),24px) }
+  .journal h2 { font-size:1.95em; margin-bottom:.25em }
+  .journal>a { padding:.52em 0 }
+  .field-notes { background:linear-gradient(#011e39,#000e21 55%,#000d1d) }
+  .depth-scale { right:0; width:53px; font-size:12px }
+  .depth-scale>span { left:26%; font-size:12px }
+  .depth-scale a::before,.depth-scale a::after { right:81% }
+}
+@media (min-aspect-ratio: 23/10) {
+  .orbits { mask-image:linear-gradient(90deg,transparent,#000 12% 87%,transparent) }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .overture { left:10%; top:24%; font-size:min(2.4vw,4svh) }
+  .overture h1 { font-size:12.2svh }
+  .first-links { font-size:14px }
+  #tagline { margin:.25em 0 .6em }
+  .journal { top:25%; left:6%; font-size:min(1.94vw,3.8svh) }
+  .journal h2 { font-size:2em; margin-bottom:.2em }
+  .satellite { width:10%; height:12% }
+  .satellite span { font-size:12px }
+  .breath { font-size:17px }
+}
+@media (max-width:350px) and (orientation:portrait) {
+  .journal { left:7%; font-size:13px }
+  .orbits { top:64% }
+}
+.still .dive-camera * { animation:none; transition:none }
+@media (prefers-reduced-motion:reduce) {
+  .dive-camera * { animation:none; transition:none }
+}

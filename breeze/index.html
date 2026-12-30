@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#daeff8">
+  <title>有风来信 · 林屿手记</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23267491' d='M10 1 2 15H10ZM12 5V15H21ZM1 17H23L19 22H5Z'/%3E%3C/svg%3E">
+  <link rel="preload" href="coast.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="letters.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="boat" viewBox="0 0 60 55">
+      <g stroke="#194761" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="m7 34 19-4 18-2 9 2-8 10-29 2z" fill="#fffdf3"/>
+        <path d="m11 33 15 5 22-8-4 8-27 3z" fill="#87cbe3" stroke="none"/>
+        <path d="M29 26 28 4l13 4-12 4" fill="#f58665"/>
+        <path d="M27 11 13 31l15-2Z" fill="#fffef6"/>
+        <path d="m32 16 12 10-12 2z" fill="#fffdf6"/>
+        <path d="M3 42q6 3 13-1 7 4 13-1 6 3 13-1 8 3 14-1m-41 9q6 3 12-1m5 0q6 2 12-1" stroke="#236589" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16.5 16.5 5 5"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="pen" viewBox="0 0 40 40">
+      <path d="M9 27C9 18 16 6 34 4Q32 15 24 20l-5 1 3-3-6 6-7 3" fill="#9bc8d7" stroke="none"/>
+      <path d="M6 31C10 21 20 15 27 10M10 22Q13 9 33 4Q32 12 28 15L22 17L25 17Q18 25 11 25M13 32Q29 29 36 32"/>
+    </symbol>
+  </svg>
+  <header class="landscape" id="top">
+    <div class="topline wrap">
+      <a class="brand ink" href="#top" aria-label="林屿手记首页">
+        <svg aria-hidden="true"><use href="#boat"/></svg>林屿手记
+      </a>
+      <nav aria-label="主导航">
+        <a href="#top" aria-current="page">首页</a>
+        <button data-action="archive">归档</button>
+        <button data-action="moments">碎片</button>
+        <button data-action="about">关于</button>
+        <button data-action="search" aria-label="搜索文章" title="搜索文章（/）"><svg><use href="#glass"/></svg></button>
+      </nav>
+    </div>
+    <div class="intro wrap">
+      <h1 class="ink">有风来信<svg viewBox="0 0 196 94" class="plane" aria-hidden="true">
+        <path d="M5 86c59 4 87-74 51-56s19 79 88-7" stroke="#356687" stroke-width="1.7" stroke-dasharray="5 6" stroke-linecap="round" fill="none"/>
+        <g stroke="#234d67" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m130 15 58-10-32 43-4-20Z" fill="#fffcf1"/>
+          <path d="m152 28 36-23-28 27-4 16Z" fill="#8ac2da"/>
+          <path d="m160 32 15 13 13-40Z" fill="#fffef9"/>
+        </g>
+      </svg></h1>
+      <p>你好，我是林屿。这里写日常，也写远方。</p>
+    </div>
+    <svg class="edge" preserveAspectRatio="none" viewBox="0 0 1440 29" aria-hidden="true">
+      <filter id="rough" height="200%" y="-50%">
+        <feTurbulence baseFrequency=".055 .32" numOctaves="4" type="fractalNoise" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <path d="M-10 10 Q50 14 94 13T230 14Q287 8 346 12T484 11T634 14T796 9T881 12T964 13T1119 13T1284 7T1450 11V45H-10Z" fill="currentColor" filter="url(#rough)"/>
+    </svg>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="articles">
+      <div class="section-bar">
+        <h2 id="articles" class="ink"><svg aria-hidden="true"><use href="#pen"/></svg>最近文章</h2>
+        <div class="topics" role="group" aria-label="文章分类">
+          <button aria-pressed="true">全部</button>
+          <button aria-pressed="false">日常</button>
+          <button aria-pressed="false">旅行</button>
+          <button aria-pressed="false">读书</button>
+        </div>
+      </div>
+      <div id="feed" aria-live="polite"></div>
+      <button class="end-link" data-action="archive">查看文章归档<svg><use href="#arrow"/></svg></button>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 林屿手记</span><a href="#top">回到顶部<svg><use href="#arrow"/></svg></a></footer>
+  <dialog aria-labelledby="dialog-title">
+    <header class="reading-bar">
+      <button id="back" hidden><svg><use href="#arrow"/></svg>返回</button>
+      <button id="close" title="关闭" aria-label="关闭"><svg><use href="#close-icon"/></svg></button>
+    </header>
+    <div id="paper"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,168 @@
+/* Both pieces share the same viewport origin, regardless of the scroll position. */
+body {
+  --radio-left:max(clamp(16px,1.62vw,32px),env(safe-area-inset-left));
+  --radio-bottom:max(clamp(16px,1.55vw,30px),env(safe-area-inset-bottom));
+  --radio-height:66px;
+  --radio-cover:46px;
+}
+/* The page sets the palette. The chosen track only sets the cover art. */
+body > #radio[data-track],body > #radio-panel {
+  --signal:#1e70ac;
+  --blue:#175685;
+  --muted:#506b82;
+  --line:#c9dded;
+  position:fixed;
+  z-index:45;
+  left:var(--radio-left);
+  right:auto;
+  color:var(--ink);
+  background:#f8fcffef;
+  border:1px solid #b4cce1c9;
+  box-shadow:0 8px 28px #153e6924, inset 0 1px #fff;
+  backdrop-filter:blur(18px) saturate(1.25);
+}
+body > #radio-panel {
+  background:linear-gradient(135deg,#ffffffc9,transparent 60%),#eff7fff2;
+}
+.night body > #radio[data-track],.night body > #radio-panel {
+  color:#f3f7ff;
+  box-shadow:0 8px 28px #01081340, inset 0 1px #ffffff05;
+}
+.night body > #radio[data-track] {
+  --signal:#69aaff;
+  --blue:#a9e4ff;
+  --muted:#a7bad7;
+  background:#0d172deb;
+  border-color:#b0c6e636;
+}
+.night body > #radio-panel {
+  --signal:#96c8ff;
+  --ink:#f5f9ff;
+  --muted:#a6bad7;
+  --paper:#0c1830;
+  --blue:#b2deff;
+  --accent:#ffd89b;
+  --line:#adc9ff2c;
+}
+body > #radio[data-track] {
+  display:flex;
+  align-items:center;
+  height:var(--radio-height);
+  bottom:var(--radio-bottom);
+  padding:0 0 0 calc((var(--radio-height) - var(--radio-cover)) / 2 - 1px);
+  font:normal 14px/1.35 var(--sans);
+  border-radius:40px;
+  transition:background .22s, border-color .22s, box-shadow .22s;
+}
+body > #radio[data-track]:is(:hover,:focus-within,:has([aria-expanded=true])) {
+  background:#fcfefff7;
+  border-color:#86b8dc;
+  box-shadow:0 9px 30px #153e692b, 0 0 15px #5592ff16;
+}
+.night body > #radio[data-track]:is(:hover,:focus-within,:has([aria-expanded=true])) {
+  background:#101f3bf5;
+  border-color:#a9c8fa77;
+  box-shadow:0 9px 30px #06142b4d, 0 0 15px #5592ff16;
+}
+body > #radio[data-track] #radio-start {
+  display:grid;
+  place-items:center;
+  position:relative;
+  isolation:isolate;
+  flex:none;
+  width:var(--radio-cover);
+  height:var(--radio-cover);
+  border-radius:50%;
+  color:#fff;
+  background:#283c5b;
+  box-shadow:0 0 0 1px var(--line);
+}
+.night #radio[data-track] #radio-start { box-shadow:0 0 0 1px #d6e3ff57 }
+#radio-start::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  border-radius:50%;
+  background:linear-gradient(#08193322,#08193365),url(harbor.webp) 82% 70% / 274% no-repeat;
+  animation:turn-disc 26s linear infinite paused;
+  transition:filter .22s;
+}
+#radio[data-track=sun] #radio-start::before {
+  background:linear-gradient(#13284144,#06132b88),url(../breeze/coast.webp) 81% 80% / 300% no-repeat;
+}
+#radio.playing #radio-start::before { animation-play-state:running }
+#radio-start:hover::before { filter:brightness(1.18) }
+#radio-start svg {
+  width:21px;
+  height:21px;
+  filter:drop-shadow(0 1px 3px #000a);
+  transition:transform .2s;
+}
+#radio-start:hover svg { transform:scale(1.1) }
+body > #radio[data-track] #radio-open {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:0 17px 0 13px;
+  width:175px;
+  height:100%;
+  color:inherit;
+  text-align:left;
+  border-radius:7px 40px 40px 7px;
+}
+body > #radio button:focus-visible,body > #radio-panel button:focus-visible { outline-color:var(--signal) }
+.radio-caption { display:grid; gap:2px; white-space:nowrap }
+#radio-name { font:700 16px/1.22 "Segoe UI",Arial,var(--sans); letter-spacing:-.018em }
+#radio-hint { color:var(--muted); font-size:12px }
+#radio-open .equalizer { gap:4px; padding-top:12px; flex:none }
+#radio-open .equalizer i { width:3px; height:5px; border-radius:4px }
+#radio.playing #radio-open .equalizer { padding-top:0 }
+#radio.playing .equalizer i:nth-child(1) { height:10px }
+#radio.playing .equalizer i:nth-child(2) { height:18px }
+#radio.playing .equalizer i:nth-child(3) { height:13px }
+#radio.playing .equalizer i:nth-child(4) { height:8px }
+#radio-open:is(:hover,[aria-expanded=true]) .equalizer { color:var(--blue) }
+body > #radio-panel {
+  --radio-panel-y:calc(var(--radio-bottom) + var(--radio-height) + 12px);
+  z-index:46;
+  bottom:var(--radio-panel-y);
+  top:auto;
+  width:min(314px,100vw - var(--radio-left) - 12px);
+  max-height:calc(100dvh - var(--radio-panel-y) - max(12px,env(safe-area-inset-top)));
+  transform-origin:bottom left;
+}
+body > #radio-panel:not([hidden]) { animation-name:raise-radio }
+@keyframes raise-radio { from { opacity:0; transform:translateY(5px) scale(.98) } }
+body > #radio-panel[data-track=moon] .record { background-image:url(harbor.webp); background-position:82% 70% }
+body > #radio-panel #radio-close:hover { color:var(--ink) }
+body > #radio-panel #radio-next:hover { color:var(--signal) }
+@media(max-width:720px) {
+  body {
+    --radio-left:max(13px,env(safe-area-inset-left));
+    --radio-bottom:max(14px,env(safe-area-inset-bottom));
+    --radio-height:56px;
+    --radio-cover:40px;
+  }
+  body > #radio[data-track] #radio-open { width:149px; gap:6px; padding:0 12px 0 9px }
+  #radio-name { font-size:14px }
+  #radio-hint { font-size:11px }
+  #radio-open .equalizer { gap:3px }
+  #radio-open .equalizer i { width:2.5px }
+}
+/* The compact version leaves room for the text and mobile controls. */
+body.inside { --radio-height:54px; --radio-cover:40px }
+body.inside > #radio .radio-caption { display:none }
+body.inside > #radio[data-track] #radio-open { width:45px; padding:0; justify-content:center }
+body.inside #radio-open .equalizer { padding-top:0 }
+@media(max-width:374px),(max-height:465px) {
+  body { --radio-height:54px; --radio-cover:40px }
+  body > #radio .radio-caption { display:none }
+  body > #radio[data-track] #radio-open { width:45px; padding:0; justify-content:center }
+  #radio-open .equalizer { padding-top:0 }
+}
+.still #radio-start::before,.still #radio-panel:not([hidden]) { animation:none }
+@media(prefers-reduced-motion:reduce) {
+  #radio-start::before,body > #radio-panel:not([hidden]) { animation:none }
+}

@@ -1,0 +1,162 @@
+﻿:root {
+  color-scheme: dark;
+  --film: #141514;
+  --white: #fbfaf6;
+  --ash: #abaea8;
+  --amber: #ffbf72;
+  --serif: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, SimSun, serif;
+  font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  background: var(--film);
+  color: var(--white);
+  scroll-behavior: smooth;
+}
+* {box-sizing: border-box}
+body, h1, h2, h3, p {margin: 0}
+a, button {color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; cursor: pointer}
+button {border: 0; background: transparent; padding: 0}
+button:focus-visible, a:focus-visible {outline: 2px solid var(--amber); outline-offset: 5px}
+img {display: block; width: 100%; object-fit: cover}
+svg {fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; width: 20px; height: 20px; flex: none; pointer-events: none}
+.symbols {position: absolute; height: 0; width: 0}
+.wrap {width: min(86%, 1660px); margin: auto}
+.topbar, nav, nav a, nav button, .logo, .inner, .controls, .ring, .counter, .meta, .read, .section-heading, .section-heading button, footer, footer a {display: flex; align-items: center}
+.topbar, .inner, .section-heading, footer {justify-content: space-between}
+.topbar {position: absolute; z-index: 2; inset: 0 0 auto; height: clamp(78px, 6.6vw, 108px); text-shadow: 0 2px 9px #0005}
+.logo {font: 600 25px var(--serif); letter-spacing: .11em}
+.logo svg {width: 35px; height: 35px; color: var(--amber); margin-right: 12px}
+.logo i {margin: 4px 0 0 10px; font: italic 19px Georgia, serif; letter-spacing: -.025em}
+nav {gap: clamp(22px, 3vw, 55px); letter-spacing: .11em; font-size: 15px}
+nav > * {min-height: 44px; text-shadow: inherit; transition: color .2s}
+.current {position: relative}
+.current::after {content: ""; width: 14px; height: 2px; background: var(--amber); position: absolute; bottom: 0; left: calc(50% - 8px)}
+.search::before {content: ""; width: 1px; height: 16px; background: #ffffff70; margin-inline: -7px clamp(20px, 2.3vw, 42px)}
+.search svg {width: 22px; height: 22px}
+
+/* The cover is one wide photograph, with just enough shade to read the type. */
+.feature {isolation: isolate; display: grid; align-items: end; min-height: clamp(505px, min(44.8vw, 74svh), 890px); position: relative; background: #242527; touch-action: pan-y pinch-zoom}
+#stills, #stills img, .feature::after {position: absolute; inset: 0; height: 100%}
+#stills {z-index: -2}
+#stills img {opacity: 0; transition: opacity .55s; user-select: none}
+#stills .selected {opacity: 1}
+.feature::after {content: ""; z-index: -1; background: linear-gradient(to bottom, #050707b0, transparent 26%, transparent 47%, #080b0cc7), radial-gradient(ellipse 62% 77% at 0 94%, #05090791, transparent)}
+.inner {margin-block: 0; padding: 135px 0 clamp(42px, 4.35vw, 84px); align-items: flex-end; gap: 18px}
+#caption {text-shadow: 0 2px 16px #0005}
+.meta {font-size: 14px; letter-spacing: .1em; gap: 8px}
+.meta svg {height: 17px; width: 17px}
+.meta time {font-size: .97em; display: inline-flex; align-items: center}
+.meta time::before {content: ""; width: 23px; height: 1px; background: currentColor; opacity: .6; margin-inline: 8px 16px}
+h1, h2, h3 {font-family: var(--serif); font-weight: 540; letter-spacing: .07em}
+h1 {font-size: clamp(44px, 4.45vw, 84px); line-height: 1.3; margin: .25em 0}
+#caption p {font-size: clamp(15px, 1.14vw, 20px); letter-spacing: .07em; line-height: 1.9; color: #ffffffea}
+.read {font-size: 15px; letter-spacing: .14em; gap: 15px; padding-block: 12px; margin: clamp(14px, 1.85vw, 38px) 0 -8px}
+.read svg {width: 36px; height: 24px; transition: transform .24s}
+.controls {gap: 14px}
+.counter {gap: 16px; color: #ffffffb9; font-size: 14px; font-variant-numeric: tabular-nums; margin-right: 18px; letter-spacing: .04em}
+#frame {color: white}
+.track {position: relative; width: clamp(60px, 7.2vw, 125px); height: 2px; background: #ffffff4d}
+.track::after {position: absolute; content: ""; inset: 0 auto 0 0; width: var(--progress, 25%); background: var(--white); transition: width .35s}
+.ring {width: 46px; height: 46px; justify-content: center; border-radius: 50%; border: 1px solid #ffffff75; transition: background .25s, border-color .25s}
+.back svg {transform: rotate(180deg)}
+
+/* Other entries */
+#journal {padding-block: clamp(36px, 3.2vw, 66px) 80px}
+.section-heading {margin-bottom: clamp(20px, 1.75vw, 36px)}
+h2 {font-size: clamp(25px, 1.88vw, 38px)}
+.section-heading button, footer a {font-size: 14px; gap: 8px; color: #cacac6; min-height: 40px; letter-spacing: .08em}
+.section-heading svg {transform: rotate(-45deg); width: 18px}
+.stories {display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(22px, 2.1vw, 54px)}
+.stories article {position: relative}
+.stories button::after {content: ""; position: absolute; inset: 0}
+.stories figure {margin: 0 0 21px; overflow: hidden; background: #252624}
+.stories img {aspect-ratio: 1.57; transition: transform .7s}
+h3 {font-size: clamp(21px, 1.6vw, 33px); margin-bottom: 13px}
+.stories .meta {color: var(--ash); font-size: 13px; letter-spacing: .07em}
+footer {padding-block: 23px 32px; border-top: 1px solid #ffffff21; color: var(--ash); font-size: 13px; letter-spacing: .08em}
+footer svg {transform: rotate(-90deg); width: 17px}
+
+/* Archive, article, about, and lightbox */
+html:has(dialog[open]) {overflow: hidden}
+dialog {padding: 0; width: min(740px, 94vw); max-width: 100%; max-height: 92svh; background: #1d1e1c; color: var(--white); border: 0; overscroll-behavior: contain}
+dialog::backdrop {background: #040504e6}
+#dismiss {position: sticky; float: right; top: 14px; margin: 14px 14px -60px 0; background: #0a0b0b8c; z-index: 1; width: 42px; height: 42px}
+#content {padding: clamp(32px, 4.5vw, 58px)}
+#content h2 {margin: 0 38px 1em 0; font-size: clamp(25px, 2.4vw, 34px)}
+#content .meta {color: var(--ash); margin: 0 0 14px; font-size: 13px}
+#content p {font: 17px/2 var(--serif); letter-spacing: .04em; margin-top: 1.2em; color: #e6e5de}
+.photo {display: block; cursor: zoom-in}
+#content .read {color: var(--amber)}
+#query {color: var(--white); background: transparent; padding: 10px 0; border: none; border-bottom: 1px solid var(--ash); font: inherit; font-size: 17px; width: 100%; margin-bottom: 10px}
+#query:focus-visible {outline: 0; border-color: var(--amber)}
+.row {display: flex; align-items: center; width: 100%; gap: 18px; text-align: left; padding: 18px 0; font: 19px var(--serif); border-bottom: 1px solid #ffffff21}
+.row img {width: 93px; aspect-ratio: 1.5}
+.row small {display: block; margin-top: 9px; font: 13px Arial, sans-serif; letter-spacing: .08em; color: var(--ash)}
+.album {background: transparent; width: 100%; height: 100%; max-height: 100svh; touch-action: pan-y pinch-zoom}
+.album #content {height: 100%; padding: 64px 15px 20px; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 14px; justify-items: center; align-items: center}
+.album img {height: 100%; object-fit: contain}
+.album #content h2 {font-size: clamp(19px, 1.9vw, 27px); margin: 0}
+.album .controls {justify-content: center}
+.album .thumb {height: 48px; opacity: .55}
+.album .thumb img {width: min(14vw, 74px); object-fit: cover}
+.album .selected {opacity: 1; outline: 1px solid white; outline-offset: 3px}
+
+@media (hover:hover) {
+  nav > :hover, .section-heading button:hover, footer a:hover, .row:hover, .read:hover {color: var(--amber)}
+  .read:hover svg {transform: translateX(6px)}
+  .stories article:hover img {transform: scale(1.055)}
+  .ring:hover {background: #ffffff24; border-color: white}
+  .album .thumb:hover {opacity: 1}
+}
+@media (max-width: 900px) {
+  .wrap {width: 90%}
+  .feature {min-height: clamp(485px, 62svh, 610px)}
+  .counter {gap: 10px; margin-right: 3px}
+  .stories {gap: 18px}
+  .stories .meta {font-size: 11px; gap: 4px}
+  .stories .meta time::before {width: 12px; margin-inline: 4px 8px}
+  h3 {font-size: 19px; letter-spacing: .03em}
+}
+@media (max-width: 720px) {
+  .logo i {display: none}
+  .logo {font-size: 22px}
+  .logo svg {width: 29px; margin-right: 8px}
+  .topbar {height: 70px}
+  nav {gap: clamp(14px, 4.5vw, 26px); font-size: 14px; letter-spacing: .06em}
+  .current {display: none}
+  .search::before {display: none}
+  .search svg {width: 20px}
+  .feature {min-height: clamp(478px, 72svh, 655px)}
+  .feature::after {background: linear-gradient(#08100fd1, transparent 25%, transparent 37%, #070908e8)}
+  #stills img:first-child {object-position: 58.5% 50%}
+  .inner {display: block; position: relative; padding: 142px 0 43px}
+  h1 {font-size: clamp(31px, 9vw, 45px); margin: 14px 0}
+  #caption p {font-size: 14px; letter-spacing: .04em; line-height: 1.7; text-wrap: pretty}
+  .meta {font-size: 12px}
+  .read {font-size: 14px; margin-top: 19px; gap: 9px}
+  .inner .controls {position: absolute; right: 0; bottom: 39px; gap: 10px}
+  .ring {width: 39px; height: 39px}
+  .counter {font-size: 12px; gap: 7px}
+  .track {width: 43px}
+  #journal {padding-block: 26px 50px}
+  h2 {font-size: 23px}
+  .section-heading {margin-bottom: 16px}
+  .section-heading button, footer a {font-size: 13px}
+  .stories {grid-template-columns: 1fr; gap: 34px}
+  .stories figure {margin-bottom: 14px}
+  h3 {font-size: 21px; margin-bottom: 9px}
+  .stories .meta {font-size: 12px}
+  #content {padding: 36px 20px}
+  #content p {font-size: 16px}
+  .row {font-size: 16px; gap: 12px}
+  .row img {width: 70px}
+  .row small {font-size: 11px}
+  .album .controls {gap: 10px}
+  .album .thumb {height: 36px}
+}
+@media (max-width: 360px) {
+  .counter {display: none}
+  .album .thumb img {width: 12vw}
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {scroll-behavior: auto}
+  * {transition: none !important}
+}

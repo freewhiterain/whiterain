@@ -1,0 +1,65 @@
+/* The body isolates both layers below the artwork, including click effects. */
+.margin-sky,.sky-flight {
+  position:fixed; inset:0; width:100%; height:100%; height:100lvh;
+  pointer-events:none; user-select:none; overflow:hidden;
+}
+.notes-mast:is([hidden],.chart-open) ~ :is(.margin-sky,.sky-flight) { display:none }
+.margin-sky {
+  z-index:-2;
+  --dawn:#c5e4ff83; --water:#a9e4df45; --cloud:#fde0eb4a;
+  background:
+    radial-gradient(ellipse 26% 54% at 0 18%,var(--dawn),transparent),
+    radial-gradient(ellipse 24% 58% at 100% 26%,var(--dawn),transparent),
+    radial-gradient(ellipse 30% 54% at 0 99%,var(--water),transparent),
+    radial-gradient(ellipse 37% 63% at 100% 93%,var(--water),transparent),
+    radial-gradient(ellipse 50% 27% at 50% 0,var(--cloud),transparent);
+}
+.night .margin-sky { --dawn:#1a437f70; --water:#0b5e664f; --cloud:#20467c46 }
+.sky-flight { z-index:-1 }
+.sky-flight i {
+  position:absolute; left:0; top:0; width:var(--size); height:var(--size);
+  border-radius:50%; will-change:transform,opacity;
+}
+.sky-flight .firefly {
+  color:#ffce58; background:#ffffd9;
+  box-shadow:0 0 3px 1px currentColor,0 0 10px 2px currentColor,
+    0 0 23px 6px color-mix(in srgb,currentColor 36%,transparent);
+}
+.sky-flight .mint { color:#78ffce }
+.sky-flight .glint {
+  background:white; color:#ade4ff;
+  box-shadow:0 0 4px 1px currentColor,0 0 12px 3px #6fbaff70;
+}
+.sky-flight .glint::before,.sky-flight .glint::after {
+  content:''; position:absolute; left:50%; top:50%; translate:-50% -50%;
+  width:650%; height:1px;
+  background:linear-gradient(90deg,transparent,currentColor,transparent);
+}
+.sky-flight .glint::after { rotate:90deg; width:850% }
+/* A translucent film with a cool water reflection below a warmer sky. */
+.sky-flight .bubble {
+  background:
+    radial-gradient(ellipse 10% 7% at 30% 21%,#fff 48%,transparent),
+    radial-gradient(circle at 76% 80%,#fff 2%,transparent 6%),
+    radial-gradient(ellipse 55% 35% at 52% 100%,#fff6c5a8,transparent 80%),
+    radial-gradient(ellipse 67% 44% at 49% 3%,#fffe 5%,#90dbff85 45%,transparent 83%),
+    radial-gradient(circle at 44% 39%,#fff1 37%,#62c9ee4d 57%,#b196fb73 69%,#ffdbeda6 74%,#f8fdff73 79%);
+  box-shadow:inset 1px 1px 2px #ffffffd9,inset -2px -2px 5px #6ea8f289,
+    0 1px 4px #3472b74d,0 0 8px #e3f7ff66;
+}
+.sky-flight .bubble::before,.sky-flight .bubble::after {
+  content:''; position:absolute; border-radius:inherit;
+}
+.sky-flight .bubble::before {
+  inset:0;
+  background:conic-gradient(from -48deg,#44bdff,#fffeff,#a38ff4,#ff8eae,#fff7a9,#45d3dc,#6996ff,#44bdff);
+  mask-image:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - .75px));
+}
+.sky-flight .bubble::after {
+  inset:9% 18% 23% 10%; rotate:-36deg;
+  border-top:calc(var(--size)*.065) solid white;
+  border-bottom:1px solid #fffc;
+}
+.sky-flight .droplet { background:var(--tint); box-shadow:0 0 4px var(--tint) }
+.sky-flight .ripple { border:1px solid #9ad7ff; box-shadow:inset 0 0 4px #fff8 }
+.night .sky-flight .ripple { border-color:#ffe6a7a6; box-shadow:0 0 8px #ffd87833 }

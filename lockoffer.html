@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#daeff8">
+  <title>LockOffer · AI 求职助手 · 白雨</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23267491' d='M10 1 2 15H10ZM12 5V15H21ZM1 17H23L19 22H5Z'/%3E%3C/svg%3E">
+  <meta name="description" content="用 LockOffer 打磨简历、练习技术面试、复盘每一次回答。试着接住一道面试追问。">
+  <script src="notebook/preferences.js?v=dive-1"></script>
+  <link rel="stylesheet" href="notebook/site.css?v=sea-4">
+  <link rel="stylesheet" href="notebook/coast.css?v=sea-4">
+  <link rel="stylesheet" href="notebook/landing.css?v=offer-1">
+  <link rel="preload" href="notebook/kaushan-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="notebook/lockoffer.css?v=studio-5">
+  <link rel="stylesheet" href="notebook/one-minute.css?v=2">
+  <link rel="stylesheet" href="notebook/player.css?v=daylight-1">
+  <script defer src="notebook/shell.js?v=sea-4"></script>
+  <script defer src="notebook/posts.js?v=constellations-1"></script>
+  <script defer src="notebook/site.js?v=offer-1"></script>
+  <script defer src="notebook/audio/waves.js"></script>
+  <script defer src="notebook/radio.js?v=offer-1"></script>
+  <script defer src="notebook/landing.js?v=sea-4"></script>
+  <script defer src="notebook/lockoffer.js?v=studio-4"></script>
+  <script defer src="notebook/recording-room.js?v=3"></script>
+  <script defer src="notebook/one-minute.js?v=2"></script>
+</head>
+<body data-page="lockoffer">
+  <div class="topline">
+    <div class="brand">
+      <a class="profile-link" href="space.html" aria-label="白雨的个人空间" title="个人空间"><img src="notebook/rain.webp" alt="" width="40" height="40"></a>
+      <a href="index.html" aria-label="白雨 WhiteRain 首页">白雨 · WhiteRain</a>
+    </div>
+    <nav id="navigation" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="waypoint.html">WayPoint</a>
+      <a href="lockoffer.html" aria-current="page">LockOffer</a>
+      <a href="notes.html">技术文章</a>
+    </nav>
+  </div>
+  <main>
+    <section id="studio" aria-label="LockOffer 求职助手">
+      <div class="studio-art" aria-hidden="true">
+        <div class="window-view"></div>
+        <canvas id="studio-lights"></canvas>
+      </div>
+      <div class="studio-frame">
+        <div class="intro-copy">
+          <p class="studio-label">
+            <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 11v3m6-7v11m6-15v18m6-13v8m6-11v14m6-10v6m6-4v2"/></svg>
+            AI 求职助手
+            <a id="open-lockoffer" hidden target="_blank" rel="noopener" aria-label="在新标签页打开本机 LockOffer">进入应用 ↗</a>
+          </p>
+          <h1 id="offer-name">LockOffer<svg aria-hidden="true" viewBox="0 0 580 165" class="signature">
+            <path class="ink-stroke" d="M18 151Q108 124 289 135C331 138 378 142 390 147Q291 134 165 140Q77 143 20 155Z"/>
+            <path class="ink-stroke" d="M44 157Q157 138 291 141Q169 139 49 159Z"/>
+            <path class="plane-loop" d="M382 145C451 152 496 130 510 96C527 55 475 73 494 101C519 135 559 83 552 45"/>
+            <g class="letter-plane">
+              <path d="M512 20 570 1 551 41 538 29 526 37 529 24Z" fill="currentColor"/>
+              <path d="M529 24 568 2 534 27 526 37Z" fill="#af8449"/>
+              <path d="m534 27 17 14 18-39z" fill="#ffd895"/>
+            </g>
+          </svg></h1>
+          <p class="offer-lead">把简历上的经历，讲成自己的故事。<br>在真正的面试前，和 AI 先练一场。</p>
+          <div class="studio-actions">
+            <a class="try" href="#practice">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg>试答一题
+            </a>
+            <a class="more" href="#tour"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>项目手记</a>
+          </div>
+        </div>
+        <section class="interview" id="practice" aria-label="模拟面试" tabindex="-1" hidden>
+          <div class="interview-top">
+            <a href="#studio"><svg aria-hidden="true"><use href="#arrow"/></svg>返回介绍</a>
+            <div class="take">模拟面试 <span id="number"></span></div>
+          </div>
+          <div class="question-meta">
+            <div class="prompt-title">
+              <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 11v3m6-7v11m6-15v18m6-13v8m6-11v14m6-10v6m6-4v2"/></svg>
+              <span id="question-topic"></span>
+            </div>
+            <button id="another-question" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5m-4 5a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></svg>换一题</button>
+          </div>
+          <h2 id="question-text" aria-live="polite"></h2>
+          <div id="answers" role="group" aria-labelledby="question-text"></div>
+          <div class="followup" aria-live="polite"></div>
+          <p class="demo-note">选择回答，查看模拟追问。示例练习不使用麦克风。</p>
+        </section>
+        <noscript>请启用 JavaScript 体验模拟面试。</noscript>
+      </div>
+      <div class="desk-objects" hidden>
+        <a href="#practice" class="object mic" aria-label="麦克风，试答一题"><span>试答一题</span></a>
+        <button type="button" class="object lamp" aria-label="台灯，切换昼夜"><span>切换昼夜</span></button>
+        <button type="button" class="object headphones" aria-label="耳机，打开海岸电台"><span>海岸电台</span></button>
+        <a href="#tour" class="object notebook" aria-label="笔记本，翻开项目手记"><span>翻开手记</span></a>
+      </div>
+      <a href="#tour" class="studio-scroll" aria-label="向下浏览项目介绍"><svg aria-hidden="true"><use href="#down"/></svg></a>
+      <div class="room-controls" hidden>
+        <button id="reveal-desk" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#glitter"/></svg><span>探索书桌</span></button>
+        <button id="pause-room" type="button" aria-label="暂停场景动效"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+      </div>
+    </section>
+
+    <section id="tour" aria-labelledby="tour-title" tabindex="-1">
+      <div class="tour-inner">
+        <div class="tour-copy">
+          <p class="studio-label"><img src="notebook/lockoffer-mark.svg" width="29" height="29" alt="">LockOffer <span>项目手记</span></p>
+          <h2 id="tour-title">从简历到面试</h2>
+          <p>以订单系统为例，走一遍求职流程。</p>
+          <div class="tour-steps" role="group" aria-label="选择要预览的功能">
+            <button aria-controls="resume-demo" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6M8 8h5m-5 4h3m2 4 7-7 2 2-7 7-3 1zM19 6l-3-3"/></svg>打磨简历
+            </button>
+            <button aria-controls="track-demo" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-8 8 2 2 5-4"/></svg>跟进投递
+            </button>
+            <button aria-controls="rehearse-demo" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#message"/></svg>模拟面试
+            </button>
+            <button aria-controls="review-demo" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12v1m4-6v11m5-15v18m5-13v8m4-6v4"/></svg>复盘重练
+            </button>
+          </div>
+        </div>
+        <div class="sample-desk" aria-live="polite">
+          <div class="sheet">
+            <div class="sample-head"><span>后端开发 · 订单系统</span><span>项目示例</span></div>
+            <article id="resume-demo">
+              <h3>把“优化接口”写具体</h3>
+              <p>对照岗位要求，逐条审阅 AI 的建议。确认细节后，再导出一页简历。</p>
+              <div class="revision">
+                <del>负责订单接口性能优化。</del>
+                <ins>用慢查询日志定位订单列表的查询瓶颈，为用户和下单时间添加联合索引。</ins>
+              </div>
+            </article>
+            <article id="track-demo" hidden>
+              <h3>记住这次发了哪版简历</h3>
+              <p>把岗位、简历版本和面试日程放在一起，约面试时就能看到时间冲突。</p>
+              <div class="appointment"><strong>周四<br>14:00</strong><div>后端研发 · 技术一面<small>投递简历　订单系统优化版.pdf</small></div></div>
+            </article>
+            <article id="rehearse-demo" hidden>
+              <h3>让面试官沿着简历追问</h3>
+              <p>用文字或语音模拟面试。围绕你做过的项目，练习解释每一个技术选择。</p>
+              <blockquote>“你为什么先把用户编号放进索引，再放下单时间？顺序反过来会怎样？”</blockquote>
+              <a class="inline-try" href="#practice"><svg aria-hidden="true"><use href="#play"/></svg>试答示例题</a>
+            </article>
+            <article id="review-demo" hidden>
+              <h3>重练上次卡住的题</h3>
+              <p>从面试录音中整理问答，对照两次回答。下一轮前，用 48 小时冲刺包集中复习。</p>
+              <div class="revision">
+                <p>初答　我给查询加了联合索引。</p>
+                <ins>重练　页面先筛选用户，再按时间倒序查订单。索引顺序正好对应这两个步骤。</ins>
+              </div>
+            </article>
+            <div class="leaf-controls" role="group" aria-label="手记翻页">
+              <button type="button" id="previous-leaf" aria-label="上一页"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <span id="leaf-number">01 / 04</span>
+              <button type="button" id="next-leaf" aria-label="下一页"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+            <svg class="postmark" aria-hidden="true" viewBox="0 0 160 100">
+              <g transform="translate(109 50) rotate(-9)">
+                <circle r="45"/><circle r="41" stroke-dasharray="1 3" stroke-width="1"/><circle r="29" stroke-width="1.2"/>
+                <path id="post-curve" d="M-33 0a33 33 0 1 1 66 0"/>
+                <text><textPath href="#post-curve" startOffset="50%" text-anchor="middle">LOCKOFFER</textPath></text>
+                <path d="m-20-2 40-13-13 30-9-9-9 7 2-10z" fill="currentColor" fill-opacity=".16"/>
+                <path d="m-9 3 28-17L-3 4l-8 9m9-7-1-2" stroke-width="1.5"/>
+                <path d="M-18 31q5-4 10 0t10 0 10 0 6 0m-28 5q4-3 8 0t8 0"/>
+                <path d="m-35-3 2 5 4 1-4 1-2 6-1-6-5-1 5-1zm70 0 2 5 4 1-4 1-2 6-1-6-5-1 5-1z" fill="currentColor" stroke="none"/>
+              </g>
+              <g stroke-width="1.4">
+                <path id="cancel-mark" d="M3 46q14 5 28-2t28-3 23-1"/>
+                <use href="#cancel-mark" y="6"/><use href="#cancel-mark" y="12"/><use href="#cancel-mark" y="18"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="after-journal">
+        <a class="back-works" href="index.html#works"><svg aria-hidden="true"><use href="#grid-view"/></svg>回到项目选集</a>
+        <a class="back-works" href="#minute">一分钟自我介绍<svg aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </section>
+
+    <section id="minute" aria-labelledby="minute-title" tabindex="-1">
+      <div class="minute-coast" aria-hidden="true"></div>
+      <div class="minute-stage">
+        <div id="minute-face">
+          <div class="minute-dial">
+            <svg class="minute-orbit" viewBox="0 0 700 350" aria-hidden="true">
+              <path class="minute-route" d="M52 332a298 298 0 0 1 596 0"/>
+              <path id="minute-progress" d="M52 332a298 298 0 0 1 596 0" pathLength="60" stroke-dasharray="60" stroke-dashoffset="60"/>
+              <path id="minute-ticks"/>
+              <path id="minute-marks"/>
+              <g class="minute-destination" transform="translate(648 332)">
+                <path d="M0-15C2-3 3-2 14 0 3 2 2 4 0 15-2 4-3 2-14 0-3-2-2-4 0-15Z"/>
+                <circle r="18" fill="none" opacity=".45"/>
+              </g>
+              <g id="minute-plane" transform="translate(52 332) rotate(-32)">
+                <path d="M-25-6 26-18 10 18 0 10-10 17-9 2Z" fill="#123653" stroke="#123653" stroke-width="2"/>
+                <path d="M-25-6 26-18-9 2Z" fill="#fffef6"/>
+                <path d="M-9 2 26-18-4 5-10 17Z" fill="#c78335"/>
+                <path d="M-4 5 26-18 10 18Z" fill="#ffdb8d"/>
+              </g>
+            </svg>
+            <h2 id="minute-title">一分钟自我介绍</h2>
+            <div id="minute-readout" role="timer" aria-label="剩余时间">01:00</div>
+          </div>
+          <p id="minute-cue" aria-live="polite" aria-atomic="true">你是谁，做过什么，为什么想来？</p>
+          <div class="minute-actions">
+            <button id="minute-toggle" type="button" aria-describedby="minute-privacy">
+              <svg aria-hidden="true"><use href="#listen"/></svg><span>开始计时</span>
+            </button>
+            <button id="minute-reset" type="button" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 0 7M4 4v5h5"/></svg>重置
+            </button>
+            <button id="minute-show" type="button" aria-controls="minute-example">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>看示范
+            </button>
+          </div>
+          <p id="minute-privacy">仅在本页计时，不录音</p>
+          <noscript>请启用 JavaScript 使用倒计时。</noscript>
+        </div>
+        <article id="minute-example" aria-labelledby="minute-example-title" hidden>
+          <h3 id="minute-example-title" tabindex="-1">后端开发 · 自我介绍示范</h3>
+          <dl>
+            <dt>开场 <span>10 秒</span></dt>
+            <dd>你好，我叫林远，来应聘后端开发工程师。过去一年，我主要负责电商平台的订单查询和支付接口。</dd>
+            <dt>项目 <span>35 秒</span></dt>
+            <dd>有次大促，老用户打开订单列表要等好几秒。我查了慢查询日志，发现即使只看最近十笔订单，数据库也要先把这个用户的全部订单排一次序。我按用户编号和下单时间建了联合索引，再用同一批历史订单做对比。以前要等三秒的页面，优化后半秒就能打开了。</dd>
+            <dt>收尾 <span>15 秒</span></dt>
+            <dd>我看到你们正在做交易系统的性能优化。我想把这次排查慢查询的经验用到更大的业务量上，也希望有机会参与从压测到上线的完整过程。</dd>
+          </dl>
+          <button id="minute-back" type="button"><svg aria-hidden="true"><use href="#arrow"/></svg>返回计时</button>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

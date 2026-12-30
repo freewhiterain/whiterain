@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>星尘纹理回归测试</title>
+<script src="../notebook/stardust.js?v=lake-10"></script>
+<body>
+<h1>星尘纹理回归测试</h1>
+<script>
+// A repeating 8 × 8 pattern in the mist becomes stripes when the disc tilts.
+// Average corresponding pixels across tiles. Random stars should cancel out.
+function checkDust(draw, night, side) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = side;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = night ? '#01132d' : '#89b9ef';
+  ctx.fillRect(0, 0, side, side);
+  draw(ctx, 0, side, side, side / 2, side / 2, [side, 0], [0, side]);
+  const pixels = ctx.getImageData(0, 0, side, side).data;
+  const tiles = new Float64Array(64);
+  let edges = 0;
+  for (let y = 0; y < side; y++) {
+    for (let x = 0; x < side; x++) {
+      const i = (y * side + x) * 4;
+      tiles[(y % 8) * 8 + x % 8] += pixels[i];
+      if (x && Math.abs(pixels[i] - pixels[i - 4]) > 30) edges++;
+    }
+  }
+  const range = (Math.max(...tiles) - Math.min(...tiles)) / (side * side / 64);
+  // A blank or uniformly blurred disc must not pass by suppressing all detail.
+  const pass = range < 1 && edges > 1000;
+  const result = document.createElement('p');
+  result.textContent = [pass ? '通过' : '失败', night ? '夜景' : '日景', side + ' px',
+    '网格亮度差 ' + range.toFixed(3), '星点边缘 ' + edges].join(' · ');
+  document.body.append(result);
+  return pass;
+}
+const results = [];
+for (const night of [false, true]) {
+  const draw = makeStardust(552, night, .42);
+  for (const side of [1104, 552]) results.push(checkDust(draw, night, side));
+}
+if (results.includes(false)) throw new Error('星尘出现周期纹路或细节丢失');
+</script>
+</body>
+</html>

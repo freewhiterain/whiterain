@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#daeff8">
+  <title>WayPoint · AI 旅行规划 · 白雨</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23267491' d='M10 1 2 15H10ZM12 5V15H21ZM1 17H23L19 22H5Z'/%3E%3C/svg%3E">
+  <meta name="description" content="在地球上体验模拟航线，跟着 WayPoint 漫游厦门、大理和京都，写一张自己的旅行明信片。">
+  <script src="notebook/preferences.js?v=dive-1"></script>
+  <link rel="stylesheet" href="notebook/site.css?v=sea-4">
+  <link rel="stylesheet" href="notebook/coast.css?v=sea-4">
+  <link rel="stylesheet" href="notebook/landing.css?v=offer-1">
+  <link rel="stylesheet" href="notebook/voyage.css?v=cape-2">
+  <link rel="stylesheet" href="notebook/journey.css?v=album-1">
+  <link rel="stylesheet" href="notebook/player.css?v=daylight-1">
+  <script defer src="notebook/shell.js?v=sea-4"></script>
+  <script defer src="notebook/posts.js?v=constellations-1"></script>
+  <script defer src="notebook/site.js?v=offer-1"></script>
+  <script defer src="notebook/audio/waves.js"></script>
+  <script defer src="notebook/radio.js?v=offer-1"></script>
+  <script defer src="notebook/voyage.js?v=cape-2"></script>
+  <script defer src="notebook/landing.js?v=sea-4"></script>
+  <script defer src="notebook/postcard.js?v=album-1"></script>
+  <script defer src="notebook/journey.js?v=album-1"></script>
+</head>
+<body data-page="waypoint">
+  <div class="topline">
+    <div class="brand">
+      <a class="profile-link" href="space.html" aria-label="白雨的个人空间" title="个人空间"><img src="notebook/rain.webp" alt="" width="40" height="40"></a>
+      <a href="index.html" aria-label="白雨 WhiteRain 首页">白雨 · WhiteRain</a>
+    </div>
+    <nav id="navigation" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="waypoint.html" aria-current="page">WayPoint</a>
+      <a href="lockoffer.html">LockOffer</a>
+      <a href="notes.html">技术文章</a>
+    </nav>
+  </div>
+  <main id="landing">
+    <section id="waypoint-view" class="exhibit" aria-labelledby="waypoint-heading">
+      <div class="flight-tools">
+        <a href="#waypoint" id="leave-flight" title="退出沉浸飞行（Esc）"><svg aria-hidden="true"><use href="#down"/></svg>返回 WayPoint</a>
+        <button type="button" id="flight-theme" aria-label="切换昼夜"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+        <button type="button" id="locate-flight" title="回到当前航线" aria-label="回到当前航线"><svg aria-hidden="true"><use href="#locate"/></svg></button>
+        <button type="button" id="pause-flight"><svg aria-hidden="true"><use href="#pause"/></svg><span>暂停飞行</span></button>
+      </div>
+      <div class="spread">
+        <div class="story">
+          <div class="eyebrow"><img src="notebook/waypoint-mark.svg" alt="" width="36" height="36">多智能体旅行规划</div>
+          <h1 id="waypoint-heading">
+            <span>WayPoint</span>
+            <svg class="wp-wordmark" viewBox="0 0 156 36" fill="currentColor" aria-hidden="true">
+              <g transform="translate(3 1) skewX(-5)">
+                <path d="M.4 4H5.6L10 21.1 14.7 5.7Q15.2 4 17 4H19L24 21.1 28.4 5.9Q28.9 4 30.8 4H34L26.4 27H21.8L17 11.8 12.3 27H7.5Z"/>
+                <path transform="translate(1.25)" fill-rule="evenodd" d="M44.8 10.2H49.1V27H44.8V25C43.6 26.6 41.8 27.45 39.4 27.45 34.7 27.45 31.3 23.75 31.3 18.65 31.3 13.45 34.8 9.8 39.45 9.8 41.9 9.8 43.6 10.7 44.8 12.2ZM40.25 13.7C37.7 13.7 35.8 15.65 35.8 18.6S37.7 23.55 40.25 23.55 44.8 21.55 44.8 18.6 42.8 13.7 40.25 13.7Z"/>
+                <path transform="translate(1.55)" d="M50.7 10.2H55.55L60 21.65 64.25 10.2H68.95L61.3 28.85C59.8 32.5 57.3 34.15 53.95 34.15H51.6V30.35H53.4C55.3 30.35 56.2 29.7 56.95 28L57.6 26.5Z"/>
+                <path transform="translate(2.5)" fill-rule="evenodd" d="M70.75 27V4H79.95C85.6 4 89.1 7.15 89.1 11.95 89.1 16.8 85.6 20.05 79.95 20.05H75.5V27ZM75.5 8.05V16H79.8C82.75 16 84.25 14.4 84.25 12S82.75 8.05 79.8 8.05Z"/>
+                <path transform="translate(3.25)" fill-rule="evenodd" d="M98.25 9.8A9 8.825 0 1 1 98.25 27.45 9 8.825 0 1 1 98.25 9.8ZM98.25 13.65C95.55 13.65 93.8 15.8 93.8 18.6S95.55 23.55 98.25 23.55 102.7 21.45 102.7 18.6 100.95 13.65 98.25 13.65Z"/>
+                <path transform="translate(3.4)" d="M109.8 10.2H114.35V27H109.8Z"/>
+                <circle transform="translate(3.4)" cx="112.075" cy="4.8" r="2.7"/>
+                <path transform="translate(3.6)" d="M117.9 27V10.2H122.3V12.45C123.55 10.65 125.35 9.8 127.8 9.8 131.95 9.8 134.2 12.55 134.2 17.1V27H129.6V17.95C129.6 15.2 128.4 13.85 126.3 13.85 124 13.85 122.45 15.5 122.45 18.4V27Z"/>
+                <path transform="translate(4)" d="M138.7 14H135.9V10.2H138.7V6.9Q138.7 5.5 140.15 5.25L143.2 4.65V10.2H148.1V14H143.2V20.8Q143.2 24.25 147.95 23V26.7Q146.6 27.3 144.5 27.3C140.8 27.3 138.7 25.4 138.7 21.4Z"/>
+              </g>
+            </svg>
+          </h1>
+          <p>想逛旧书店，也想赶上黄昏的渡轮。<br>让 AI 查天气、算路程，把时间留给海风。</p>
+          <div class="story-links">
+            <a class="primary" href="#planning" id="start-trip" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 3-7 18-3.9-7.2L3 10Z M10.1 13.8 21 3"/></svg>开始规划
+            </a>
+            <a class="watch-demo" href="#planning"><svg aria-hidden="true"><use href="#route-path"/></svg>一日漫游</a>
+            <a class="explore-code" href="#project">项目介绍<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="globe">
+          <div class="city-time origin" role="group" aria-label="出发地当地时间">
+            <div><strong></strong><span lang="en"></span></div>
+            <time></time><small></small>
+          </div>
+          <div class="city-time destination" role="group" aria-label="目的地当地时间">
+            <div><strong></strong><span lang="en"></span></div>
+            <time></time><small></small>
+          </div>
+          <div class="planet">
+            <div id="voyage">
+              <canvas tabindex="0" role="img" aria-label="可旋转的地球。拖动或按方向键旋转，按 Home 回到当前航线。" title="拖动旋转地球，双击回到航线"></canvas>
+            </div>
+            <canvas id="airway" aria-hidden="true"></canvas>
+            <span class="orbit-keys" aria-hidden="true">方向键旋转 · Home 回到航线</span>
+          </div>
+          <div class="itinerary" role="group" aria-label="示例航线">
+            <button type="button" data-step="-1" aria-label="上一条航线"><svg aria-hidden="true"><use href="#down"/></svg></button>
+            <button type="button" id="recenter" title="回到当前航线" aria-live="polite" aria-atomic="true">
+              <span class="route-stop"><span id="departure"></span><time id="departure-time"></time></span>
+              <span class="route-leg">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12q0-1.45-3-1.65l-5.1-.38-5.8-7.4H6l2.6 7.7-4.4.4L2 8.5H.5L1.7 12 .5 15.5H2l2.2-2.17 4.4.4L6 21.43h2.1l5.8-7.4 5.1-.38Q22 13.45 22 12Z"/></svg>
+                <span id="distance"></span>
+              </span>
+              <span class="route-stop"><span id="arrival"></span><time id="arrival-time"></time></span>
+            </button>
+            <button type="button" data-step="1" aria-label="下一条航线"><svg aria-hidden="true"><use href="#down"/></svg></button>
+          </div>
+          <div class="globe-tools">
+            <button type="button" id="route-toggle" aria-label="暂停飞行" title="暂停飞行"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+            <a id="open-flight" href="#flight" aria-label="沉浸飞行" title="沉浸飞行，查看两地时间">
+              <svg aria-hidden="true"><use href="#expand"/></svg>
+            </a>
+          </div>
+          <div class="timeline">
+            <input id="flight-position" type="range" min="0" max="1000" value="436" aria-label="飞行进度" aria-valuetext="44%">
+            <span id="flight-tip" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="planning" aria-labelledby="planning-title" tabindex="-1">
+      <div class="daybook">
+        <div class="album-heading">
+          <h2 id="planning-title">一日漫游</h2>
+          <svg class="airmail" viewBox="0 0 134 48" aria-hidden="true">
+            <path stroke-dasharray="4 5" d="M2 34C34 46 72 27 55 18S28 60 94 26"/>
+            <path fill="currentColor" fill-opacity=".1" d="m94 18 36-14-14 34-8-12-14-8Z"/>
+            <path d="m108 26 22-22-27 19 1 10 6-4"/>
+          </svg>
+          <div class="album-controls">
+            <span aria-hidden="true"><b id="city-index">01</b> / 03</span>
+            <button type="button" id="prev-city" aria-label="上一座城市"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" id="next-city" aria-label="下一座城市"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="panoramas" role="group" aria-label="选择一座城市，查看一日行程"></div>
+        <ol class="day-stops" aria-live="polite" aria-atomic="true"></ol>
+      </div>
+      <section id="postcard" aria-labelledby="postcard-title" tabindex="-1">
+        <div class="writing-desk">
+          <div class="travel-print">
+            <canvas width="1800" height="1000" role="img" aria-label="明信片预览" hidden></canvas>
+            <p>正在准备明信片…</p>
+          </div>
+          <div class="letter">
+            <h2 id="postcard-title">写张明信片</h2>
+            <div class="letter-tools">
+              <label for="greeting">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 4 4M4 16 17.1 2.9a2.8 2.8 0 0 1 4 4L8 20l-6 2Z"/></svg>
+                <span id="letter-city"></span>
+              </label>
+              <button id="next-line" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M21 20v-6h-6M3 10a9.3 9.3 0 0 1 17-3M21 14a9.3 9.3 0 0 1-17 3"/></svg>换一句
+              </button>
+            </div>
+            <textarea id="greeting" rows="3" placeholder="写下想说的话…" aria-label="明信片寄语" aria-describedby="letter-status" maxlength="256"></textarea>
+            <div id="letter-status" role="status"></div>
+            <div class="letter-actions">
+              <button type="button" id="save-letter" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13l-5-5m5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>保存明信片
+              </button>
+              <button type="button" id="next-view">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/><path d="m21 15-5-5L6 20"/></svg>换个风景
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="journey-more">
+        <a href="#project"><svg aria-hidden="true"><use href="#branch"/></svg>项目手记</a>
+        <a href="https://github.com/freewhiterain/Waypoint" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>项目源码</a>
+      </div>
+    </section>
+  </main>
+  <main id="page" tabindex="-1" class="wrap" hidden>
+    <noscript>请启用 JavaScript 阅读手记。</noscript>
+  </main>
+</body>
+</html>
