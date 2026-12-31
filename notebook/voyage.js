@@ -188,7 +188,9 @@
     const daylight = !night();
     // Screen coordinates have +Y up. Keep the light fixed as the globe turns.
     const lightX = daylight ? .7071 : -.7071;
-    const tilt = daylight ? .6 : -.46;
+    // More side light in daytime reveals the shadow on the lower-left hemisphere.
+    const side = daylight ? .93 : .89;
+    const tilt = daylight ? .37 : -.46;
     for (let row = 0; row < size; row++) {
       const y = (half - row - .5)*inv, yy = 1-y*y;
       const offset = Math.max(0, Math.floor(half - half*Math.sqrt(yy)));
@@ -211,8 +213,8 @@
 
         // Soft twilight, amber city emission and forward scattering at the sunlit rim.
         const facing = .7071*y + lightX*x;
-        const sun = facing*(daylight ? .78 : .89) + tilt*z;
-        const day = smooth(clamp((sun+.21)*2.35));
+        const sun = facing*side + tilt*z;
+        const day = daylight ? smooth(clamp((sun+.32)/.68)) : smooth(clamp((sun+.21)*2.35));
         const exposure = day*(.32 + .74*Math.sqrt(Math.max(0,sun)));
         const twilight = day*(1-day)*4;
         const shadow = clamp(1+sun*1.1);
@@ -229,8 +231,8 @@
         out[j+1] = 5 + g*(.058+.083*shadow + exposure) + twilight*13 + moonlight + lit*.77 + haze*92 + rim*145 + warm*35;
         out[j+2] = 12 + bl*(.109+.115*shadow + exposure) + twilight*24 + moonlight*1.4 + lit*.35 + haze*170 + rim*105;
         if (daylight) {
-          // Blue skylight softens the shadow over the Pacific.
-          const sky = .26 + .74*(1-day);
+          // Keep a little sky reflection in the shade without washing out the terminator.
+          const sky = .26 + .12*(1-day);
           out[j] += sky*13;
           out[j+1] += sky*34 + day*13;
           out[j+2] += sky*56 + day*15;
