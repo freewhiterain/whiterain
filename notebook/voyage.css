@@ -120,9 +120,11 @@ body:not(.flight) #waypoint-view .globe {
 #voyage {
   position:absolute; left:-13%; top:19%; width:126%; aspect-ratio:3;
   pointer-events:none; transform-origin:50% 50%;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
 }
 #voyage img,.contrails { display:block; width:100%; height:auto }
-#voyage img { position:relative }
+#voyage img { position:relative; -webkit-user-drag:none }
+#voyage img::selection { background:transparent }
 .contrails { position:absolute; inset:0; overflow:visible; stroke:none; filter:blur(1.3px) }
 .night #voyage img { filter:brightness(.75) saturate(.88) drop-shadow(0 0 10px #8aceff33) }
 .night .contrails { opacity:.45 }
