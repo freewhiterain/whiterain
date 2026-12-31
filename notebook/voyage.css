@@ -161,6 +161,13 @@ body:not(.flight) #waypoint-view .globe {
     radial-gradient(circle,#559dffcc 32%,#438ceb85 37%,#285da926 43%,transparent 62%);
   mask-image:linear-gradient(135deg,#000 28%,#000b 44%,#0003 67%,transparent 79%);
 }
+/* The globe spans 90% of the square, so its limb sits at 90% of closest-side. */
+:root:not(.night) #voyage::after {
+  inset:0;
+  background:radial-gradient(circle closest-side,transparent 87.5%,#a1e8ff52 89.3%,
+    #edfcffed 89.9%,#d2f6ffb3 90.25%,#9de8ff40 91.2%,transparent 94%);
+  mask-image:linear-gradient(45deg,transparent 53%,#0009 70%,#000 81%);
+}
 .night #voyage::after {
   width:112%; height:84%; left:18.18%; top:18.18%; transform:translate(-50%,-50%);
   background:
