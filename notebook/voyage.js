@@ -236,6 +236,13 @@
           out[j] += sky*13;
           out[j+1] += sky*34 + day*13;
           out[j+2] += sky*56 + day*15;
+          // Lift sunlit colors, tapering off toward white to preserve cloud detail.
+          if (sun > 0) {
+            const gain = .32*smooth(sun)/255;
+            for (let k = j; k < j+3; k++) {
+              out[k] += gain*out[k]*(255-out[k]);
+            }
+          }
         }
         out[j+3] = 255*clamp(zz*size*.36);
       }
