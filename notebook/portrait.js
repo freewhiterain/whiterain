@@ -12,7 +12,7 @@
   const moments = [
     {name:'此刻，在书桌前', pos:'right top', image:'月光落进书房，窗外是海港的灯火', note:'窗外落着小雨。把今晚的最后一个音，交给远处的潮声。', action:'打开海岸电台'},
     {name:'给星空写一封信', pos:'right bottom', image:'一架纸飞机飞过落日下的海湾', note:'从一条简短的诗句开始，给海岸添上纸飞机、涟漪和可以触碰的星光。', action:'去看海', href:'index.html#sea'},
-    {name:'把远方连成一条线', pos:'left top', image:'列车窗前铺开的地图与指南针', note:'从车窗边展开的地图，到屏幕上一道弯弯的航迹。转动地球，看另一座城市几点天亮。', action:'看旅行项目', href:'waypoint.html'},
+    {name:'把远方连成一条线', pos:'left top', image:'列车窗前铺开的地图与指南针', note:'从车窗边展开的地图，到屏幕上一道弯弯的航迹。切换航线，看另一座城市几点天亮。', action:'看旅行项目', href:'waypoint.html'},
     {name:'给问题留一页纸', pos:'left bottom', image:'阳光照亮书架与窗台的白花', note:'有些问题，画出来才想得明白。把代码、图解和可以亲手试的小实验装进同一本手记。', action:'翻阅技术手记', href:'notes.html'}
   ];
 

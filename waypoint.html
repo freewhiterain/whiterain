@@ -6,20 +6,20 @@
   <meta name="theme-color" content="#daeff8">
   <title>WayPoint · AI 旅行规划 · 白雨</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23267491' d='M10 1 2 15H10ZM12 5V15H21ZM1 17H23L19 22H5Z'/%3E%3C/svg%3E">
-  <meta name="description" content="在地球上体验模拟航线，跟着 WayPoint 漫游厦门、大理和京都，写一张自己的旅行明信片。">
+  <meta name="description" content="乘飞机掠过云海，跟着 WayPoint 漫游厦门、大理和京都，写一张自己的旅行明信片。">
   <script src="notebook/preferences.js?v=dive-1"></script>
   <link rel="stylesheet" href="notebook/site.css?v=sea-4">
   <link rel="stylesheet" href="notebook/coast.css?v=sea-4">
   <link rel="stylesheet" href="notebook/landing.css?v=offer-1">
-  <link rel="stylesheet" href="notebook/voyage.css?v=rim-1">
+  <link rel="stylesheet" href="notebook/voyage.css?v=takeoff-1">
   <link rel="stylesheet" href="notebook/journey.css?v=album-1">
   <link rel="stylesheet" href="notebook/player.css?v=daylight-1">
   <script defer src="notebook/shell.js?v=sea-4"></script>
   <script defer src="notebook/posts.js?v=constellations-1"></script>
-  <script defer src="notebook/site.js?v=offer-1"></script>
+  <script defer src="notebook/site.js?v=takeoff-1"></script>
   <script defer src="notebook/audio/waves.js"></script>
   <script defer src="notebook/radio.js?v=offer-1"></script>
-  <script defer src="notebook/voyage.js?v=sky-5"></script>
+  <script defer src="notebook/voyage.js?v=takeoff-1"></script>
   <script defer src="notebook/landing.js?v=sea-4"></script>
   <script defer src="notebook/postcard.js?v=album-1"></script>
   <script defer src="notebook/journey.js?v=album-1"></script>
@@ -42,7 +42,7 @@
       <div class="flight-tools">
         <a href="#waypoint" id="leave-flight" title="退出沉浸飞行（Esc）"><svg aria-hidden="true"><use href="#down"/></svg>返回 WayPoint</a>
         <button type="button" id="flight-theme" aria-label="切换昼夜"><svg aria-hidden="true"><use href="#sun"/></svg></button>
-        <button type="button" id="locate-flight" title="回到当前航线" aria-label="回到当前航线"><svg aria-hidden="true"><use href="#locate"/></svg></button>
+        <button type="button" id="locate-flight" title="重新飞行" aria-label="重新飞行"><svg aria-hidden="true"><use href="#locate"/></svg></button>
         <button type="button" id="pause-flight"><svg aria-hidden="true"><use href="#pause"/></svg><span>暂停飞行</span></button>
       </div>
       <div class="spread">
@@ -113,15 +113,25 @@
             <time></time><small></small>
           </div>
           <div class="planet">
-            <div id="voyage">
-              <canvas tabindex="0" role="img" aria-label="可旋转的地球。拖动或按方向键旋转，按 Home 回到当前航线。" title="拖动旋转地球，双击回到航线"></canvas>
+            <div id="voyage" role="img" aria-label="蓝尾客机掠过灯塔和海岸，身后留下两道白色凝结尾迹">
+              <svg class="contrails" viewBox="0 0 2172 724" aria-hidden="true">
+                <defs>
+                  <linearGradient id="vapour" x1="100%" y1="0%" x2="16%" y2="94%">
+                    <stop stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".52"/>
+                    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g fill="url(#vapour)">
+                  <path d="M645 555 Q310 893 -402 1040 Q270 834 635 553Z"/>
+                  <path d="M1449 466 Q1130 846 410 1040 Q1090 795 1438 461Z"/>
+                </g>
+              </svg>
+              <img src="notebook/jet.webp" width="2172" height="724" fetchpriority="high" alt="">
             </div>
-            <canvas id="airway" aria-hidden="true"></canvas>
-            <span class="orbit-keys" aria-hidden="true">方向键旋转 · Home 回到航线</span>
           </div>
           <div class="itinerary" role="group" aria-label="示例航线">
             <button type="button" data-step="-1" aria-label="上一条航线"><svg aria-hidden="true"><use href="#down"/></svg></button>
-            <button type="button" id="recenter" title="回到当前航线" aria-live="polite" aria-atomic="true">
+            <button type="button" id="recenter" title="重新飞行" aria-live="polite" aria-atomic="true">
               <span class="route-stop"><span id="departure"></span><time id="departure-time"></time></span>
               <span class="route-leg">
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12q0-1.45-3-1.65l-5.1-.38-5.8-7.4H6l2.6 7.7-4.4.4L2 8.5H.5L1.7 12 .5 15.5H2l2.2-2.17 4.4.4L6 21.43h2.1l5.8-7.4 5.1-.38Q22 13.45 22 12Z"/></svg>

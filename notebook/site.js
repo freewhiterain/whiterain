@@ -141,7 +141,7 @@ function project() {
   ];
   page.innerHTML = `<section class="inner project">
     <div class="project-nav">
-      <a href="#waypoint">${icon('arrow')}返回地球</a>
+      <a href="#waypoint">${icon('arrow')}返回云海</a>
       <a href="#planning">${icon('route-path')}一日漫游</a>
     </div>
     <header class="project-cover">

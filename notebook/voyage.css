@@ -1,13 +1,13 @@
 /* Keep the lighthouse in the margin and the horizon below the copy. */
 #waypoint-view {
-  --cape:url(cape-day.webp); --high-sky:#5caff4;
+  --cape:url(departure-day.webp); --high-sky:#5caff4;
   --type:#0a3059; --prose:#173f64; --detail:#214d74;
   --glass:#f6fcffce; --edge:#ffffffba; --hover:#fff; --flight-blue:#145bc9;
   padding:0; min-height:max(640px,100svh,43vw);
   background:var(--high-sky); color:var(--type);
 }
 .night #waypoint-view {
-  --cape:url(cape-night.webp); --high-sky:#011538;
+  --cape:url(departure-night.webp); --high-sky:#011538;
   --type:#f6faff; --prose:#e1edff; --detail:#c3dafa;
   --glass:#09244bbd; --edge:#badeff57; --hover:#163a64; --flight-blue:#ffdb9b;
 }
@@ -17,7 +17,7 @@ body:not(.flight) #waypoint-view::after {
   content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
 }
 body:not(.flight) #waypoint-view::before {
-  background:var(--cape) 9% bottom / max(100%,142svh) 100% no-repeat;
+  background:var(--cape) 83% bottom / max(100%,145svh) 100% no-repeat;
 }
 :root:not(.night) body:not(.flight) #waypoint-view::after {
   --copy-light:radial-gradient(ellipse 54% 56% at 25% 40%,#effaffab,transparent 76%);
@@ -117,8 +117,19 @@ body:not(.flight) #waypoint-view .globe {
 #waypoint-view .watch-demo:hover { background:var(--hover); transform:translateY(-2px) }
 .globe { width:100%; min-width:0; display:grid; justify-items:center; gap:clamp(2px,1svh,12px) }
 .planet { width:min(100%,max(320px,66svh),700px); aspect-ratio:1; position:relative; isolation:isolate }
-#voyage { position:absolute; inset:0 }
-#airway { position:absolute; width:132%; height:132%; left:-16%; top:-16%; pointer-events:none }
+#voyage {
+  position:absolute; left:-13%; top:19%; width:126%; aspect-ratio:3;
+  pointer-events:none; transform-origin:50% 50%;
+}
+#voyage img,.contrails { display:block; width:100%; height:auto }
+#voyage img { position:relative }
+.contrails { position:absolute; inset:0; overflow:visible; stroke:none; filter:blur(1.3px) }
+.night #voyage img { filter:brightness(.75) saturate(.88) drop-shadow(0 0 10px #8aceff33) }
+.night .contrails { opacity:.45 }
+.flight #voyage { width:86%; left:7%; top:32% }
+@media(max-width:900px) and (orientation:portrait),(max-width:720px) {
+  body:not(.flight) #voyage { width:min(101%,86vw); left:0; top:18% }
+}
 .globe-tools {
   position:absolute; right:var(--radio-left);
   bottom:calc(var(--radio-bottom) + (var(--radio-height) - 46px)/2);
@@ -130,54 +141,7 @@ body:not(.flight) #waypoint-view .globe {
 .globe-tools :is(button,a):hover { background:var(--hover); color:var(--flight-blue) }
 .globe-tools svg { width:17px; height:17px }
 #route-toggle svg { width:15px; height:15px }
-.orbit-keys {
-  visibility:hidden; position:absolute; pointer-events:none; white-space:nowrap;
-  font-size:12px; color:var(--type); bottom:6%; left:50%; transform:translateX(-50%);
-  background:var(--glass); padding:6px 12px; border-radius:16px; backdrop-filter:blur(12px);
-}
-#voyage:has(:focus-visible) ~ .orbit-keys { visibility:visible }
 .flight-tools,.city-time,.timeline { display:none }
-#voyage canvas {
-  display:block; width:90%; height:90%;
-  position:absolute; inset:5%; cursor:grab; border-radius:50%;
-  touch-action:pan-y pinch-zoom;
-  user-select:none; -webkit-user-select:none;
-  -webkit-tap-highlight-color:transparent;
-}
-#voyage canvas:active { cursor:grabbing }
-#voyage canvas:focus-visible { outline:2px solid #5da7e6; outline-offset:6px; border-radius:50% }
-#voyage::before,#voyage::after {
-  content:""; pointer-events:none; position:absolute;
-  opacity:0; transition:opacity .55s ease;
-}
-#voyage.ready::before,#voyage.ready::after { opacity:1 }
-#voyage::before {
-  inset:-33%; z-index:-1;
-  background:radial-gradient(circle,#346fa333 34%,#3277aa1a 39%,transparent 51%);
-}
-.night #voyage::before {
-  background:
-    radial-gradient(ellipse 30% 30% at 30.84% 30.84%,#ffe5c5a1 0%,#ffb27f32 30%,#8194e118 63%,transparent),
-    radial-gradient(circle,#559dffcc 32%,#438ceb85 37%,#285da926 43%,transparent 62%);
-  mask-image:linear-gradient(135deg,#000 28%,#000b 44%,#0003 67%,transparent 79%);
-}
-/* The globe spans 90% of the square, so its limb sits at 90% of closest-side. */
-:root:not(.night) #voyage::after {
-  inset:0;
-  background:radial-gradient(circle closest-side,transparent 87.5%,#a1e8ff52 89.3%,
-    #edfcffed 89.9%,#d2f6ffb3 90.25%,#9de8ff40 91.2%,transparent 94%);
-  mask-image:linear-gradient(45deg,transparent 53%,#0009 70%,#000 81%);
-}
-.night #voyage::after {
-  width:112%; height:84%; left:18.18%; top:18.18%; transform:translate(-50%,-50%);
-  background:
-    radial-gradient(ellipse 2.7% 3.3%,#fff 0%,#fffce3 18%,#fff1ccbb 45%,transparent),
-    radial-gradient(ellipse 40% .27%,#fffbeded,#ffd2a04d 28%,#ffdc9d16 66%,transparent),
-    radial-gradient(ellipse 12% 15%,#fffbd7ed 1%,#ffbf764d 28%,#f98e430a 72%,transparent),
-    radial-gradient(ellipse 29% 38%,#ffba6f40 2%,#ffba6f0c 52%,transparent);
-  mix-blend-mode:screen;
-}
-
 .itinerary,.itinerary button { display:flex; align-items:center; justify-content:center }
 .itinerary {
   position:relative; gap:9px; white-space:nowrap; border-radius:48px;
@@ -207,7 +171,7 @@ body:not(.flight) #waypoint-view .globe {
 }
 @media(min-width:721px) and (max-width:1000px) and (orientation:landscape) {
   body:not(.flight) #waypoint-view .spread { grid-template-columns:1fr 1fr }
-  body:not(.flight) #waypoint-view::before { background-size:max(109%,150svh) 100%; background-position:18% bottom }
+  body:not(.flight) #waypoint-view::before { background-size:max(109%,150svh) 100%; background-position:83% bottom }
   #waypoint-view .story p { font-size:min(16px,1.98vw) }
 }
 @media(max-height:610px) and (min-width:721px) {
@@ -231,7 +195,7 @@ body:not(.flight) #waypoint-view .globe {
   #waypoint-view .story-links a { height:42px }
 }
 @media(min-width:721px) and (max-width:1000px) and (max-height:480px) {
-  body:not(.flight) #waypoint-view::before { background-position:25% bottom; background-size:115% 100% }
+  body:not(.flight) #waypoint-view::before { background-position:83% bottom; background-size:115% 100% }
   .planet { width:min(100%,max(205px,100svh - 218px)) }
 }
 @media(max-width:900px) and (orientation:portrait),(max-width:720px) {
@@ -242,7 +206,7 @@ body:not(.flight) #waypoint-view .globe {
   body:not(.flight) #waypoint-view .spread { width:min(94%,585px); grid-template-columns:1fr; gap:clamp(10px,1.9svh,24px) }
   body:not(.flight) #waypoint-view::before {
     --scene-height:min(100%,125vw);
-    background-position:10.6% bottom; background-size:auto var(--scene-height);
+    background-position:85% bottom; background-size:auto var(--scene-height);
     mask:linear-gradient(transparent,#000 37%) bottom / 100% var(--scene-height) no-repeat;
   }
   :root:not(.night) body:not(.flight) #waypoint-view::after { --copy-light:linear-gradient(165deg,#d5f2ffad,#e4f6ff73 38%,transparent 68%) }
@@ -277,26 +241,27 @@ body:not(.flight) #waypoint-view .globe {
   #recenter { gap:6px }
   #waypoint-view .story p { letter-spacing:0 }
 }
-.still #waypoint-view :is(a,svg,button),.still #voyage::before,.still #voyage::after { transition:none }
+.still #waypoint-view :is(a,svg,button) { transition:none }
 @media(forced-colors:active) {
   #waypoint-view { --type:CanvasText; --prose:CanvasText; --detail:CanvasText }
 }
 
-/* A full-window view shares the same globe, camera, route and soundtrack. */
+/* A full-window view shares the same aircraft, route and soundtrack. */
 body.flight :is(.topline,.mast,#space-view,footer,.globe-tools,#waypoint-view .story) { display:none }
 .flight #waypoint-view {
-  --sky-x:50%; --sky-y:46%;
-  background:radial-gradient(ellipse 60% 62% at var(--sky-x) var(--sky-y),#fff3df,#c7def9 48%,var(--depth));
-  --diameter:min(61vw,calc(100svh - 112px),1040px);
+  background:var(--high-sky);
+  --diameter:min(61vw,calc(100svh - 170px),1040px);
   padding:0; min-height:100svh; grid-template-rows:1fr;
-}
-.night .flight #waypoint-view {
-  background:radial-gradient(ellipse 59% 90% at var(--sky-x) var(--sky-y),#213956 0%,#0a1528 54%,#040915 93%);
 }
 .flight #waypoint-view::before {
   content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
-  background-image:var(--stars); background-size:1200px 900px;
+  background:var(--cape) 74% center / cover;
 }
+.flight .city-time,.flight .itinerary,.flight .timeline {
+  background:var(--glass); backdrop-filter:blur(18px); border-radius:22px;
+}
+.flight .city-time { padding:1vw }
+.flight .timeline { padding-inline:12px; top:8px }
 .flight #waypoint-view .spread { display:block; width:100%; margin:0 }
 .flight-tools { position:absolute; inset:var(--radio-bottom) var(--radio-left) auto; align-items:center; gap:10px; z-index:3 }
 .flight .flight-tools { display:flex }
@@ -323,7 +288,7 @@ body.flight :is(.topline,.mast,#space-view,footer,.globe-tools,#waypoint-view .s
 .flight .route-stop time,.flight .route-leg::before,.flight .route-leg::after { display:none }
 .flight .route-leg { width:auto; display:flex; gap:10px }
 .flight .route-stop { font-weight:500; min-width:0 }
-.flight #voyage canvas { touch-action:pinch-zoom }
+
 .flight .city-time {
   display:grid; justify-items:center; grid-row:1; color:var(--ink);
   position:relative; z-index:1; font-variant-numeric:tabular-nums;
@@ -351,7 +316,7 @@ body.flight :is(.topline,.mast,#space-view,footer,.globe-tools,#waypoint-view .s
 .night .flight .timeline { --handle:#ffe3b4 }
 #flight-tip {
   position:absolute; pointer-events:none; left:50%;
-  transform:translateX(-50%); bottom:calc(100% + 9px); opacity:0;
+  transform:translateX(-50%); bottom:calc(100% + 4px); opacity:0;
   white-space:nowrap; font-size:14px; font-variant-numeric:tabular-nums;
   color:var(--handle); letter-spacing:.04em;
 }
@@ -388,7 +353,7 @@ body.flight :is(.topline,.mast,#space-view,footer,.globe-tools,#waypoint-view .s
 }
 @media(max-aspect-ratio:11/10) and (min-height:531px),(max-width:670px) and (orientation:portrait) {
   .flight #waypoint-view {
-    --sky-y:55%; --diameter:clamp(186px,min(96vw,100svh - 374px),800px);
+    --diameter:clamp(186px,min(96vw,100svh - 374px),800px);
     padding-block:calc(var(--radio-bottom) + 56px) calc(var(--radio-bottom) + var(--radio-height) + 8px)
   }
   .flight .globe { grid-template-columns:1fr 1fr; width:min(100%,800px); margin:auto; grid-template-rows:auto var(--diameter) 44px 30px }
